@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>AATA Boolean Algebras</title>
+<meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://runestone.academy/ns/books/published/AATA/boolean-section-boolean-algebras.html">
+<meta property="og:type" content="book">
+<meta property="book:title" content="Abstract Algebra">
+<meta property="book:author" content="Thomas W. Judson">
+<script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math",
+    "renderActions": {
+      "findScript": [
+        10,
+        function (doc) {
+            document.querySelectorAll('script[type^="math/tex"]').forEach(function(node) {
+                var display = !!node.type.match(/; *mode=display/);
+                var math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
+                var text = document.createTextNode('');
+                node.parentNode.replaceChild(text, node);
+                math.start = {node: text, delim: '', n: 0};
+                math.end = {node: text, delim: '', n: 0};
+                doc.math.push(math);
+            });
+        },
+        ""
+      ]
+    }
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "_static/pretext/js/lib"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/themes/prism.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.css" integrity="sha512-cbQXwDFK7lj2Fqfkuxbo5iD1dSbLlJGXGpfTDqbggqjHJeyzx88I3rfwjS38WJag/ihH7lzuGlGHpDBymLirZQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.css" integrity="sha512-nXlJLUeqPMp1Q3+Bd8Qds8tXeRVQscMscwysJm821C++9w6WtsFbJjPenZ8cQVMXyqSAismveQJc0C1splFDCA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="_static/lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/pretext_search.js"></script><link href="_static/pretext/css/pretext_search.css" rel="stylesheet" type="text/css">
+<script src="_static/pretext/js/lib/jquery.min.js"></script><script src="_static/pretext/js/lib/jquery.sticky.js"></script><script src="_static/pretext/js/lib/jquery.espy.min.js"></script><script src="_static/pretext/js/pretext.js"></script><script src="_static/pretext/js/pretext_add_on.js?x=1"></script><script src="_static/pretext/js/user_preferences.js"></script><script src="_static/pretext/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/dejavu-serif" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,300..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link href="_static/pretext/css/pretext.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/pretext_add_on.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/shell_default.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/banner_default.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/navbar_default.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/toc_default.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/knowls_default.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/style_default.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/colors_maroon_grey.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/setcolors.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = true;
+eBookConfig.host = '';
+eBookConfig.app = eBookConfig.host + '/runestone';
+eBookConfig.course = '~._ course_name _.~';
+eBookConfig.basecourse = '~._ base_course _.~';
+eBookConfig.isLoggedIn = ~._ is_logged_in _.~;
+eBookConfig.email = '~._ user_email _.~';
+eBookConfig.isInstructor = ~._ is_instructor _.~;
+eBookConfig.logLevel = 10;
+eBookConfig.ajaxURL = eBookConfig.app + "/ajax/";
+eBookConfig.username = '~._ user_id _.~';
+eBookConfig.readings = ~._ readings|safe _.~;
+eBookConfig.activities = ~._ activity_info|safe _.~;
+eBookConfig.downloadsEnabled = ~._ downloads_enabled _.~;
+eBookConfig.allow_pairs = ~._ allow_pairs _.~;
+eBookConfig.enableScratchAC = true;
+eBookConfig.acDefaultLanguage = 'python';
+eBookConfig.new_server_prefix = "/ns";
+eBookConfig.runestone_version = '7.2.11';
+</script>
+<script src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script><!--*** Runestone Services ***-->
+<script type="text/javascript" src="_static/prefix-runtime.2438a8bdd6d43b5c.bundle.js"></script><script type="text/javascript" src="_static/prefix-347.8328b60515045466.bundle.js"></script><script type="text/javascript" src="_static/prefix-runestone.aeac7cf9ad5c07ef.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-347.f9add1ca35d5ad93.css">
+<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.f64dcc3632d7a0c3.css">
+</head>
+<body id="AATA" class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner">
+<a id="logo-link" class="logo-link" target="_blank" href="http://abstract.pugetsound.edu"><img src="external/cover/cover_aata_2022.png" alt="Logo image"></a><div class="title-container">
+<h1 class="heading"><a href="aata-toc.html"><span class="title">Abstract Algebra:</span> <span class="subtitle">Theory and Applications</span></a></h1>
+<p class="byline">Thomas W. Judson</p>
+</div>
+</div></header><nav id="ptx-navbar" class="ptx-navbar navbar ptx-runestone-container"><button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><a class="index-button button" href="backmatter-5.html" title="Index"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span><span class="name">Index</span></a><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"></span><span class="treebuttons"><a class="previous-button button" href="boolean-section-lattices.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="boolean.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="boolean-section-algebra-of-circuits.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span><span class="nav-runestone-controls"><button onclick="runestoneComponents.popupScratchAC()" class="activecode-toggle button" title="Open Scratch ActiveCode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf097;</span><span class="name">Scratch ActiveCode</span></button><button class="runestone-profile dropdown button" title="Profile"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf0d3;</span><span class="name">Profile</span><div class="dropdown-content">
+{% if settings.academy_mode: %}
+<a href="/ns/course/index">Course Home</a><a href="/runestone/assignments/chooseAssignment">Assignments</a><a href="/runestone/assignments/practice">Practice</a><hr>
+<a id="inst_peer_link" href="/runestone/peer/instructor.html">Peer Instruction (Instructor)</a><a href="/runestone/peer/student.html">Peer Instruction (Student)</a><hr>
+<a href="/runestone/default/courses">Change Course</a><hr>
+<a id="ip_dropdown_link" href="/runestone/admin/index">Instructor's Page</a><hr>
+{% endif %}
+<a href="/runestone/dashboard/studentreport">Progress Page</a><hr>
+{% if is_logged_in %}
+<a href="/runestone/default/user/profile">Edit Profile</a><a href="/runestone/default/user/change_password">Change Password</a><a href="/runestone/default/user/logout">Log Out</a>
+{% else %}
+<a href="/runestone/default/user/register">Register</a><a href="/runestone/default/user/login">Login</a>
+{% endif %}
+</div></button></span></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\identity}{\mathrm{id}}
+\newcommand{\notdivide}{\nmid}
+\newcommand{\notsubset}{\not\subset}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\gf}{\operatorname{GF}}
+\newcommand{\inn}{\operatorname{Inn}}
+\newcommand{\aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cis}{\operatorname{cis}}
+\newcommand{\chr}{\operatorname{char}}
+\newcommand{\Null}{\operatorname{Null}}
+\newcommand{\transpose}{\text{t}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth2"><ul class="structural contains-active toc-item-list">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="aata.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="aata-2.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-acknowledgement"><div class="toc-title-box"><a href="aata-3.html" class="internal"><span class="title">Acknowledgements</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="aata-4.html" class="internal"><span class="title">Preface</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="sets.html" class="internal"><span class="codenumber">1</span> <span class="title">Preliminaries</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sets-section-note-on-proofs.html" class="internal"><span class="codenumber">1.1</span> <span class="title">A Short Note on Proofs</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sets-section-note-on-proofs.html#sets-subsection-cautions" class="internal"><span class="title">Some Cautions and Suggestions</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="ssets-ection-sets-and-equivalence-relations.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Sets and Equivalence Relations</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ssets-ection-sets-and-equivalence-relations.html#sets-subsection-set-theory" class="internal"><span class="title">Set Theory</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ssets-ection-sets-and-equivalence-relations.html#sets-subsection-cartesian-products" class="internal"><span class="title">Cartesian Products and Mappings</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="ssets-ection-sets-and-equivalence-relations.html#sets-subsection-equivalence-relations" class="internal"><span class="title">Equivalence Relations and Partitions</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sets-5.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sets-exercises.html" class="internal"><span class="codenumber">1.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="sets-references.html" class="internal"><span class="codenumber">1.5</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sets-sage.html" class="internal"><span class="codenumber">1.6</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sets-sage.html#sets-sage-3" class="internal"><span class="title">Executing Sage Commands</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sets-sage.html#sets-sage-4" class="internal"><span class="title">Immediate Help</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sets-sage.html#sets-sage-5" class="internal"><span class="title">Annotating Your Work</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sets-sage.html#sets-sage-6" class="internal"><span class="title">Lists</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sets-sage.html#sets-sage-7" class="internal"><span class="title">Lists of Integers</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sets-sage.html#sets-sage-8" class="internal"><span class="title">Saving and Sharing Your Work</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sets-sage-exercises.html" class="internal"><span class="codenumber">1.7</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="integers.html" class="internal"><span class="codenumber">2</span> <span class="title">The Integers</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="integers-section-math-induction.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Mathematical Induction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="integers-section-division-algorithm.html" class="internal"><span class="codenumber">2.2</span> <span class="title">The Division Algorithm</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="integers-section-division-algorithm.html#integers-subsection-euclidean-algorithm" class="internal"><span class="title">The Euclidean Algorithm</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="integers-section-division-algorithm.html#integers-subsection-prime-numbers" class="internal"><span class="title">Prime Numbers</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="integers-section-division-algorithm.html#integers-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="integers-5.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="integers-exercises.html" class="internal"><span class="codenumber">2.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="integers-exercises-programming.html" class="internal"><span class="codenumber">2.5</span> <span class="title">Programming Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="integers-references.html" class="internal"><span class="codenumber">2.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="integers-sage.html" class="internal"><span class="codenumber">2.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="integers-sage.html#integers-sage-3" class="internal"><span class="title">Division Algorithm</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="integers-sage.html#integers-sage-4" class="internal"><span class="title">Greatest Common Divisor</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="integers-sage.html#integers-sage-5" class="internal"><span class="title">Primes and Factoring</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="integers-sage-exercises.html" class="internal"><span class="codenumber">2.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="groups.html" class="internal"><span class="codenumber">3</span> <span class="title">Groups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="groups-section-mod-n-sym.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Integer Equivalence Classes and Symmetries</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-section-mod-n-sym.html#groups-subsection-integers-mod-n" class="internal"><span class="title">The Integers mod <span class="process-math">\(n\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-section-mod-n-sym.html#groups-subsection-symmetries" class="internal"><span class="title">Symmetries</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="groups-section-defnitions.html" class="internal"><span class="codenumber">3.2</span> <span class="title">Definitions and Examples</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-section-defnitions.html#groups-subsection-basic-properties" class="internal"><span class="title">Basic Properties of Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-section-defnitions.html#groups-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="groups-section-subgroups.html" class="internal"><span class="codenumber">3.3</span> <span class="title">Subgroups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-section-subgroups.html#groups-subsection-subgroup-examples" class="internal"><span class="title">Definitions and Examples</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-section-subgroups.html#groups-subsection-subgroup-theorems" class="internal"><span class="title">Some Subgroup Theorems</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="groups-6.html" class="internal"><span class="codenumber">3.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="groups-exercises.html" class="internal"><span class="codenumber">3.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="groups-exercises-detecting-errors.html" class="internal"><span class="codenumber">3.6</span> <span class="title">Additional Exercises: Detecting Errors</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="groups-references.html" class="internal"><span class="codenumber">3.7</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="groups-sage.html" class="internal"><span class="codenumber">3.8</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-sage.html#groups-sage-3" class="internal"><span class="title">Integers mod n</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-sage.html#groups-subsection-groups-of-symmetries" class="internal"><span class="title">Groups of symmetries</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-sage.html#groups-sage-5" class="internal"><span class="title">Quaternions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="groups-sage.html#groups-sage-6" class="internal"><span class="title">Subgroups</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="groups-sage-exercises.html" class="internal"><span class="codenumber">3.9</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="cyclic.html" class="internal"><span class="codenumber">4</span> <span class="title">Cyclic Groups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="cyclic-section-cyclic-subgroups.html" class="internal"><span class="codenumber">4.1</span> <span class="title">Cyclic Subgroups</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-section-cyclic-subgroups.html#cyclic-subsection-cyclic-subgroups" class="internal"><span class="title">Subgroups of Cyclic Groups</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="cyclic-section-mult-group-c.html" class="internal"><span class="codenumber">4.2</span> <span class="title">Multiplicative Group of Complex Numbers</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-section-mult-group-c.html#cyclic-subsection-circle-group" class="internal"><span class="title">The Circle Group and the Roots of Unity</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="cyclic-section-method-of-repeated-squares.html" class="internal"><span class="codenumber">4.3</span> <span class="title">The Method of Repeated Squares</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="cyclic-6.html" class="internal"><span class="codenumber">4.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="cyclic-exercises.html" class="internal"><span class="codenumber">4.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="cyclic-exercises-programming.html" class="internal"><span class="codenumber">4.6</span> <span class="title">Programming Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="cyclic-references.html" class="internal"><span class="codenumber">4.7</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="cyclic-sage.html" class="internal"><span class="codenumber">4.8</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-sage.html#cyclic-sage-3" class="internal"><span class="title">Infinite Cyclic Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-sage.html#cyclic-sage-4" class="internal"><span class="title">Additive Cyclic Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-sage.html#cyclic-sage-5" class="internal"><span class="title">Abstract Multiplicative Cyclic Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-sage.html#cyclic-sage-6" class="internal"><span class="title">Cyclic Permutation Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-sage.html#cyclic-sage-7" class="internal"><span class="title">Cayley Tables</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cyclic-sage.html#cyclic-sage-8" class="internal"><span class="title">Complex Roots of Unity</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="cyclic-sage-exercises.html" class="internal"><span class="codenumber">4.9</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="permute.html" class="internal"><span class="codenumber">5</span> <span class="title">Permutation Groups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="permute-section-permutation-definitions.html" class="internal"><span class="codenumber">5.1</span> <span class="title">Definitions and Notation</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-section-permutation-definitions.html#permute-subsection-cycle-notation" class="internal"><span class="title">Cycle Notation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-section-permutation-definitions.html#permute-subsection-transpositions" class="internal"><span class="title">Transpositions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-section-permutation-definitions.html#permute-subsection-alternating-groups" class="internal"><span class="title">The Alternating Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-section-permutation-definitions.html#permute-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="permute-section-dihedral-groups.html" class="internal"><span class="codenumber">5.2</span> <span class="title">Dihedral Groups</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-section-dihedral-groups.html#permute-subsection-motion-group-cube" class="internal"><span class="title">The Motion Group of a Cube</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="permute-5.html" class="internal"><span class="codenumber">5.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="permute-exercises.html" class="internal"><span class="codenumber">5.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="permute-sage.html" class="internal"><span class="codenumber">5.5</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-sage.html#permute-sage-3" class="internal"><span class="title">Permutation Groups and Elements</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-sage.html#permute-sage-4" class="internal"><span class="title">Properties of Permutation Elements</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="permute-sage.html#permute-subsection-motion-group-cube-sage" class="internal"><span class="title">Motion Group of a Cube</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="permute-sage-exercises.html" class="internal"><span class="codenumber">5.6</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="cosets.html" class="internal"><span class="codenumber">6</span> <span class="title">Cosets and Lagrange’s Theorem</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="cosets-section-cosets.html" class="internal"><span class="codenumber">6.1</span> <span class="title">Cosets</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="cosets-section-lagranges-theorem.html" class="internal"><span class="codenumber">6.2</span> <span class="title">Lagrange’s Theorem</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="cosets-section-fermat-euler.html" class="internal"><span class="codenumber">6.3</span> <span class="title">Fermat’s and Euler’s Theorems</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cosets-section-fermat-euler.html#cosets-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="cosets-6.html" class="internal"><span class="codenumber">6.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="cosets-exercises.html" class="internal"><span class="codenumber">6.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="cosets-sage.html" class="internal"><span class="codenumber">6.6</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cosets-sage.html#cosets-sage-3" class="internal"><span class="title">Cosets</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cosets-sage.html#cosets-sage-4" class="internal"><span class="title">Subgroups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cosets-sage.html#cosets-sage-5" class="internal"><span class="title">Subgroups of Cyclic Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="cosets-sage.html#cosets-sage-6" class="internal"><span class="title">Euler Phi Function</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="cosets-sage-exercises.html" class="internal"><span class="codenumber">6.7</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="crypt.html" class="internal"><span class="codenumber">7</span> <span class="title">Introduction to Cryptography</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="crypt-section-private-key.html" class="internal"><span class="codenumber">7.1</span> <span class="title">Private Key Cryptography</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="crypt-section-public-key.html" class="internal"><span class="codenumber">7.2</span> <span class="title">Public Key Cryptography</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="crypt-section-public-key.html#crypt-subsection-rsa" class="internal"><span class="title">The <abbr class="acronym">RSA</abbr> Cryptosystem</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="crypt-section-public-key.html#crypt-subsection-message-verification" class="internal"><span class="title">Message Verification</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="crypt-section-public-key.html#crypt-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="crypt-5.html" class="internal"><span class="codenumber">7.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="crypt-exercises.html" class="internal"><span class="codenumber">7.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="crypt-exercises-additional.html" class="internal"><span class="codenumber">7.5</span> <span class="title">Additional Exercises: Primality and Factoring</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="crypt-references.html" class="internal"><span class="codenumber">7.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="crypt-sage.html" class="internal"><span class="codenumber">7.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="crypt-sage.html#crypt-sage-3" class="internal"><span class="title">Constructing Keys</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="crypt-sage.html#crypt-sage-4" class="internal"><span class="title">Signing and Encoding a Message</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="crypt-sage.html#crypt-sage-5" class="internal"><span class="title">Decoding and Verifying a Message</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="crypt-sage-exercises.html" class="internal"><span class="codenumber">7.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="algcodes.html" class="internal"><span class="codenumber">8</span> <span class="title">Algebraic Coding Theory</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="algcodes-section-error-detecting-correcting-codes.html" class="internal"><span class="codenumber">8.1</span> <span class="title">Error-Detecting and Correcting Codes</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-section-error-detecting-correcting-codes.html#algcodes-subsection-max-likelihood" class="internal"><span class="title">Maximum-Likelihood Decoding</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-section-error-detecting-correcting-codes.html#algcodes-subsection-block-codes" class="internal"><span class="title">Block Codes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-section-error-detecting-correcting-codes.html#algcodes-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="algcodes-section-linear-codes.html" class="internal"><span class="codenumber">8.2</span> <span class="title">Linear Codes</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-section-linear-codes.html#algcodes-subsection-linear-codes" class="internal"><span class="title">Linear Codes</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="algcodes-section-parity-check.html" class="internal"><span class="codenumber">8.3</span> <span class="title">Parity-Check and Generator Matrices</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="algcodes-section-efficient-decoding.html" class="internal"><span class="codenumber">8.4</span> <span class="title">Efficient Decoding</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-section-efficient-decoding.html#algcodes-subsection-coset-decoding" class="internal"><span class="title">Coset Decoding</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="algcodes-7.html" class="internal"><span class="codenumber">8.5</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="algcodes-exercises.html" class="internal"><span class="codenumber">8.6</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="algcodes-exercises-programming.html" class="internal"><span class="codenumber">8.7</span> <span class="title">Programming Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="algcodes-references.html" class="internal"><span class="codenumber">8.8</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="algcodes-sage.html" class="internal"><span class="codenumber">8.9</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-sage.html#algcodes-sage-3" class="internal"><span class="title">Constructing Linear Codes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-sage.html#algcodes-sage-4" class="internal"><span class="title">Properties of Linear Codes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="algcodes-sage.html#algcodes-sage-5" class="internal"><span class="title">Decoding with a Linear Code</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="algcodes-sage-exercises.html" class="internal"><span class="codenumber">8.10</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="isomorph.html" class="internal"><span class="codenumber">9</span> <span class="title">Isomorphisms</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="isomorph-section-definitions.html" class="internal"><span class="codenumber">9.1</span> <span class="title">Definition and Examples</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="isomorph-section-definitions.html#isomorph-subsection-cayleys-theorem" class="internal"><span class="title">Cayley’s Theorem</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="isomorph-section-definitions.html#isomorph-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="isomorph-section-direct-products.html" class="internal"><span class="codenumber">9.2</span> <span class="title">Direct Products</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="isomorph-section-direct-products.html#isomorph-subsection-external-products" class="internal"><span class="title">External Direct Products</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="isomorph-section-direct-products.html#isomorph-subsection-internal-products" class="internal"><span class="title">Internal Direct Products</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="isomorph-5.html" class="internal"><span class="codenumber">9.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="isomorph-exercises.html" class="internal"><span class="codenumber">9.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="isomorph-sage.html" class="internal"><span class="codenumber">9.5</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="isomorph-sage.html#isomorph-sage-3" class="internal"><span class="title">Isomorphism Testing</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="isomorph-sage.html#isomorph-sage-4" class="internal"><span class="title">Classifying Finite Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="isomorph-sage.html#isomorph-sage-5" class="internal"><span class="title">Internal Direct Products</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="isomorph-sage-exercises.html" class="internal"><span class="codenumber">9.6</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="normal.html" class="internal"><span class="codenumber">10</span> <span class="title">Normal Subgroups and Factor Groups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="normal-section-factor-groups.html" class="internal"><span class="codenumber">10.1</span> <span class="title">Factor Groups and Normal Subgroups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="normal-section-factor-groups.html#normal-subsection-normal-subgroups" class="internal"><span class="title">Normal Subgroups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="normal-section-factor-groups.html#normal-subsection-factor-groups" class="internal"><span class="title">Factor Groups</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="normal-section-simplicity-of-an.html" class="internal"><span class="codenumber">10.2</span> <span class="title">The Simplicity of the Alternating Group</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="normal-section-simplicity-of-an.html#normal-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="normal-5.html" class="internal"><span class="codenumber">10.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="normal-exercises.html" class="internal"><span class="codenumber">10.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="normal-sage.html" class="internal"><span class="codenumber">10.5</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="normal-sage.html#normal-sage-3" class="internal"><span class="title">Multiplying Cosets</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="normal-sage.html#normal-sage-4" class="internal"><span class="title">Sage Methods for Normal Subgroups</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="normal-sage-exercises.html" class="internal"><span class="codenumber">10.6</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="homomorph.html" class="internal"><span class="codenumber">11</span> <span class="title">Homomorphisms</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="homomorph-section-group-homomorphisms.html" class="internal"><span class="codenumber">11.1</span> <span class="title">Group Homomorphisms</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="homomorph-section-group-isomorphism-theorems.html" class="internal"><span class="codenumber">11.2</span> <span class="title">The Isomorphism Theorems</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="homomorph-5.html" class="internal"><span class="codenumber">11.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homomorph-exercises.html" class="internal"><span class="codenumber">11.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homomorph-exercises-automorphisms.html" class="internal"><span class="codenumber">11.5</span> <span class="title">Additional Exercises: Automorphisms</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="homomorph-sage.html" class="internal"><span class="codenumber">11.6</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="homomorph-sage.html#homomorph-sage-3" class="internal"><span class="title">Homomorphisms</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homomorph-sage-exercises.html" class="internal"><span class="codenumber">11.7</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="matrix.html" class="internal"><span class="codenumber">12</span> <span class="title">Matrix Groups and Symmetry</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="matrix-section-groups.html" class="internal"><span class="codenumber">12.1</span> <span class="title">Matrix Groups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="matrix-section-groups.html#matrix-subsection-linear-algebra" class="internal"><span class="title">Some Facts from Linear Algebra</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="matrix-section-groups.html#matrix-subsection-general-linear-group" class="internal"><span class="title">The General and Special Linear Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="matrix-section-groups.html#matrix-subsection-orthogonal-group" class="internal"><span class="title">The Orthogonal Group <span class="process-math">\(O(n)\)</span></span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="matrix-section-symmetry.html" class="internal"><span class="codenumber">12.2</span> <span class="title">Symmetry</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="matrix-section-symmetry.html#matrix-subsection-wallpaper" class="internal"><span class="title">The Wallpaper Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="matrix-section-symmetry.html#matrix-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="matrix-5.html" class="internal"><span class="codenumber">12.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="matrix-exercises.html" class="internal"><span class="codenumber">12.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="matrix-references.html" class="internal"><span class="codenumber">12.5</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="matrix-sage.html" class="internal"><span class="codenumber">12.6</span> <span class="title">Sage</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="matrix-sage-exercises.html" class="internal"><span class="codenumber">12.7</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="struct.html" class="internal"><span class="codenumber">13</span> <span class="title">The Structure of  Groups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="struct-section-finite-abelian-groups.html" class="internal"><span class="codenumber">13.1</span> <span class="title">Finite Abelian Groups</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="struct-section-solvable-groups.html" class="internal"><span class="codenumber">13.2</span> <span class="title">Solvable Groups</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="struct-5.html" class="internal"><span class="codenumber">13.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="struct-exercises.html" class="internal"><span class="codenumber">13.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="struct-exercises-programming.html" class="internal"><span class="codenumber">13.5</span> <span class="title">Programming Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="struct-references.html" class="internal"><span class="codenumber">13.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="struct-sage.html" class="internal"><span class="codenumber">13.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="struct-sage.html#struct-sage-3" class="internal"><span class="title">Classification of Finite Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="struct-sage.html#struct-sage-4" class="internal"><span class="title">Groups of Small Order as Permutation Groups</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="struct-sage-exercises.html" class="internal"><span class="codenumber">13.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="actions.html" class="internal"><span class="codenumber">14</span> <span class="title">Group Actions</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="actions-section-groups-acting-on-sets.html" class="internal"><span class="codenumber">14.1</span> <span class="title">Groups Acting on Sets</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="actions-section-class-equation.html" class="internal"><span class="codenumber">14.2</span> <span class="title">The Class Equation</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="actions-section-burnsides-counting-theorem.html" class="internal"><span class="codenumber">14.3</span> <span class="title">Burnside’s Counting Theorem</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="actions-section-burnsides-counting-theorem.html#actions-subsection-geometric-example" class="internal"><span class="title">A Geometric Example</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="actions-section-burnsides-counting-theorem.html#actions-subsection-switching-functions" class="internal"><span class="title">Switching Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="actions-section-burnsides-counting-theorem.html#actions-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="actions-6.html" class="internal"><span class="codenumber">14.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="actions-exercises.html" class="internal"><span class="codenumber">14.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="actions-exercises-programming.html" class="internal"><span class="codenumber">14.6</span> <span class="title">Programming Exercise</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="actions-references.html" class="internal"><span class="codenumber">14.7</span> <span class="title">References and Suggested Reading</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="actions-sage.html" class="internal"><span class="codenumber">14.8</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="actions-sage.html#actions-sage-3" class="internal"><span class="title">Conjugation as a Group Action</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="actions-sage.html#actions-sage-4" class="internal"><span class="title">Graph Automorphisms</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="actions-sage-exercises.html" class="internal"><span class="codenumber">14.9</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="sylow.html" class="internal"><span class="codenumber">15</span> <span class="title">The Sylow Theorems</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sylow-section-sylow-theorems.html" class="internal"><span class="codenumber">15.1</span> <span class="title">The Sylow Theorems</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sylow-section-sylow-theorems.html#sylow-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sylow-section-applications.html" class="internal"><span class="codenumber">15.2</span> <span class="title">Examples and Applications</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sylow-section-applications.html#sylow-subsection-finite-simple-groups" class="internal"><span class="title">Finite Simple Groups</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="sylow-5.html" class="internal"><span class="codenumber">15.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sylow-exercises.html" class="internal"><span class="codenumber">15.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sylow-exercises-project.html" class="internal"><span class="codenumber">15.5</span> <span class="title">A Project</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="sylow-references.html" class="internal"><span class="codenumber">15.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sylow-sage.html" class="internal"><span class="codenumber">15.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sylow-sage.html#sylow-sage-2" class="internal"><span class="title">Sylow Subgroups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sylow-sage.html#sylow-sage-3" class="internal"><span class="title">Normalizers</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sylow-sage.html#sylow-sage-4" class="internal"><span class="title">Finite Simple Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sylow-sage.html#sylow-sage-5" class="internal"><span class="title"><abbr class="acronym">GAP</abbr> Console and Interface</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sylow-sage-exercises.html" class="internal"><span class="codenumber">15.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="rings.html" class="internal"><span class="codenumber">16</span> <span class="title">Rings</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="rings-section-definitions.html" class="internal"><span class="codenumber">16.1</span> <span class="title">Rings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="rings-section-domains-and-fields.html" class="internal"><span class="codenumber">16.2</span> <span class="title">Integral Domains and Fields</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="rings-section-homomorphisms.html" class="internal"><span class="codenumber">16.3</span> <span class="title">Ring Homomorphisms and Ideals</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="rings-section-maximal-prime-ideals.html" class="internal"><span class="codenumber">16.4</span> <span class="title">Maximal and Prime Ideals</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="rings-section-maximal-prime-ideals.html#rings-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="rings-section-software-application.html" class="internal"><span class="codenumber">16.5</span> <span class="title">An Application to Software Design</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="rings-8.html" class="internal"><span class="codenumber">16.6</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="rings-exercises.html" class="internal"><span class="codenumber">16.7</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="rings-exercises-programming.html" class="internal"><span class="codenumber">16.8</span> <span class="title">Programming Exercise</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="rings-references.html" class="internal"><span class="codenumber">16.9</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="rings-sage.html" class="internal"><span class="codenumber">16.10</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="rings-sage.html#rings-sage-3" class="internal"><span class="title">Creating Rings</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="rings-sage.html#rings-sage-4" class="internal"><span class="title">Properties of Rings</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="rings-sage.html#rings-sage-5" class="internal"><span class="title">Quotient Structure</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="rings-sage.html#rings-sage-6" class="internal"><span class="title">Ring Homomorphisms</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="rings-sage-exercises.html" class="internal"><span class="codenumber">16.11</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="poly.html" class="internal"><span class="codenumber">17</span> <span class="title">Polynomials</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="poly-section-rings.html" class="internal"><span class="codenumber">17.1</span> <span class="title">Polynomial Rings</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="poly-section-division-algorithm.html" class="internal"><span class="codenumber">17.2</span> <span class="title">The Division Algorithm</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="poly-section-irreducible-poly.html" class="internal"><span class="codenumber">17.3</span> <span class="title">Irreducible Polynomials</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="poly-section-irreducible-poly.html#poly-subsection-ideals" class="internal"><span class="title">Ideals in <span class="process-math">\(F\lbrack x \rbrack\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="poly-section-irreducible-poly.html#poly-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="poly-6.html" class="internal"><span class="codenumber">17.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="poly-exercises.html" class="internal"><span class="codenumber">17.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="poly-exercises-cubics-quartics.html" class="internal"><span class="codenumber">17.6</span> <span class="title">Additional Exercises:  Solving the Cubic and Quartic Equations</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="poly-sage.html" class="internal"><span class="codenumber">17.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="poly-sage.html#poly-sage-3" class="internal"><span class="title">Polynomial Rings and their Elements</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="poly-sage.html#poly-sage-4" class="internal"><span class="title">Irreducible Polynomials</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="poly-sage.html#poly-sage-5" class="internal"><span class="title">Polynomials over Fields</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="poly-sage-exercises.html" class="internal"><span class="codenumber">17.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="domains.html" class="internal"><span class="codenumber">18</span> <span class="title">Integral Domains</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="domains-section-field-of-fractions.html" class="internal"><span class="codenumber">18.1</span> <span class="title">Fields of Fractions</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="domains-section-factorization-domains.html" class="internal"><span class="codenumber">18.2</span> <span class="title">Factorization in Integral Domains</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-section-factorization-domains.html#domains-subsection-pids" class="internal"><span class="title">Principal Ideal Domains</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-section-factorization-domains.html#domains-subsection-euclidean-domains" class="internal"><span class="title">Euclidean Domains</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-section-factorization-domains.html#domains-subsection-factorization" class="internal"><span class="title">Factorization in <span class="process-math">\(D\lbrack x \rbrack\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-section-factorization-domains.html#domains-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="domains-5.html" class="internal"><span class="codenumber">18.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="domains-exercises.html" class="internal"><span class="codenumber">18.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="domains-references.html" class="internal"><span class="codenumber">18.5</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="domains-sage.html" class="internal"><span class="codenumber">18.6</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-sage.html#domains-sage-3" class="internal"><span class="title">Field of Fractions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-sage.html#domains-sage-4" class="internal"><span class="title">Prime Subfields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-sage.html#domains-sage-5" class="internal"><span class="title">Integral Domains</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="domains-sage.html#domains-sage-6" class="internal"><span class="title">Principal Ideals</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="domains-sage-exercises.html" class="internal"><span class="codenumber">18.7</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="boolean.html" class="internal"><span class="codenumber">19</span> <span class="title">Lattices and Boolean Algebras</span></a></div>
+<ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="boolean-section-lattices.html" class="internal"><span class="codenumber">19.1</span> <span class="title">Lattices</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="boolean-section-lattices.html#boolean-subsection-poset" class="internal"><span class="title">Partially Ordered Sets</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section active">
+<div class="toc-title-box"><a href="boolean-section-boolean-algebras.html" class="internal"><span class="codenumber">19.2</span> <span class="title">Boolean Algebras</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="boolean-section-boolean-algebras.html#boolean-subsection-finite-algebras" class="internal"><span class="title">Finite Boolean Algebras</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="boolean-section-algebra-of-circuits.html" class="internal"><span class="codenumber">19.3</span> <span class="title">The Algebra of Electrical Circuits</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="boolean-section-algebra-of-circuits.html#boolean-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="boolean-6.html" class="internal"><span class="codenumber">19.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="boolean-exercises.html" class="internal"><span class="codenumber">19.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="boolean-exercises-programming.html" class="internal"><span class="codenumber">19.6</span> <span class="title">Programming Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="boolean-references.html" class="internal"><span class="codenumber">19.7</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="boolean-sage.html" class="internal"><span class="codenumber">19.8</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="boolean-sage.html#boolean-sage-3" class="internal"><span class="title">Creating Partially Ordered Sets</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="boolean-sage.html#boolean-sage-4" class="internal"><span class="title">Properties of a Poset</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="boolean-sage.html#boolean-sage-5" class="internal"><span class="title">Lattices</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="boolean-sage-exercises.html" class="internal"><span class="codenumber">19.9</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="vect.html" class="internal"><span class="codenumber">20</span> <span class="title">Vector Spaces</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="section-vect-definitions-and-examples.html" class="internal"><span class="codenumber">20.1</span> <span class="title">Definitions and Examples</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="vect-section-subspaces.html" class="internal"><span class="codenumber">20.2</span> <span class="title">Subspaces</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="vect-section-linear-independence.html" class="internal"><span class="codenumber">20.3</span> <span class="title">Linear Independence</span></a></div></li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="vect-6.html" class="internal"><span class="codenumber">20.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="vect-exercises.html" class="internal"><span class="codenumber">20.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="vect-references.html" class="internal"><span class="codenumber">20.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="vect-sage.html" class="internal"><span class="codenumber">20.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="vect-sage.html#vect-sage-3" class="internal"><span class="title">Vector Spaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="vect-sage.html#vect-sage-4" class="internal"><span class="title">Subspaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="vect-sage.html#vect-sage-5" class="internal"><span class="title">Linear Independence</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="vect-sage.html#vect-sage-6" class="internal"><span class="title">Abstract Vector Spaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="vect-sage.html#vect-sage-7" class="internal"><span class="title">Linear Algebra</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="vect-sage-exercises.html" class="internal"><span class="codenumber">20.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="fields.html" class="internal"><span class="codenumber">21</span> <span class="title">Fields</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fields-section-extension-fields.html" class="internal"><span class="codenumber">21.1</span> <span class="title">Extension Fields</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-section-extension-fields.html#fields-subsection-algebraic-elements" class="internal"><span class="title">Algebraic Elements</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-section-extension-fields.html#fields-subsection-algebraic-closure" class="internal"><span class="title">Algebraic Closure</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="fields-section-splitting-fields.html" class="internal"><span class="codenumber">21.2</span> <span class="title">Splitting Fields</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fields-section-constructions.html" class="internal"><span class="codenumber">21.3</span> <span class="title">Geometric Constructions</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-section-constructions.html#fields-subsection-constructible-numbers" class="internal"><span class="title">Constructible Numbers</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-section-constructions.html#fields-subsection-doubling-the-cube" class="internal"><span class="title">Doubling the Cube and Squaring the Circle</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-section-constructions.html#fields-subsection-trisect-angle" class="internal"><span class="title">Trisecting an Angle</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-section-constructions.html#fields-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="fields-6.html" class="internal"><span class="codenumber">21.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="fields-exercises.html" class="internal"><span class="codenumber">21.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="fields-references.html" class="internal"><span class="codenumber">21.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="fields-sage.html" class="internal"><span class="codenumber">21.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-sage.html#fields-sage-3" class="internal"><span class="title">Number Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-sage.html#fields-sage-4" class="internal"><span class="title">Relative and Absolute Number Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-sage.html#fields-sage-5" class="internal"><span class="title">Splitting Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-sage.html#fields-sage-6" class="internal"><span class="title">Algebraic Numbers</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="fields-sage.html#fields-sage-7" class="internal"><span class="title">Geometric Constructions</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="fields-sage-exercises.html" class="internal"><span class="codenumber">21.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="finite.html" class="internal"><span class="codenumber">22</span> <span class="title">Finite Fields</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="finite-section-field.html" class="internal"><span class="codenumber">22.1</span> <span class="title">Structure of a Finite Field</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="finite-section-poly-codes.html" class="internal"><span class="codenumber">22.2</span> <span class="title">Polynomial Codes</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="finite-section-poly-codes.html#finite-subsection-poly-codes" class="internal"><span class="title">Polynomial Codes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="finite-section-poly-codes.html#finite-subsection-bch-codes" class="internal"><span class="title"><abbr class="acronym">BCH</abbr> Codes</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="finite-5.html" class="internal"><span class="codenumber">22.3</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="finite-exercises.html" class="internal"><span class="codenumber">22.4</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="finite-exercises-bch-codes.html" class="internal"><span class="codenumber">22.5</span> <span class="title">Additional Exercises: Error Correction for <abbr class="acronym">BCH</abbr> Codes</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="finite-references.html" class="internal"><span class="codenumber">22.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="finite-sage.html" class="internal"><span class="codenumber">22.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="finite-sage.html#finite-sage-3" class="internal"><span class="title">Creating Finite Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="finite-sage.html#finite-sage-4" class="internal"><span class="title">Logarithms in Finite Fields</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="finite-sage-exercises.html" class="internal"><span class="codenumber">22.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="galois.html" class="internal"><span class="codenumber">23</span> <span class="title">Galois Theory</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="galois-section-field-automorphisms.html" class="internal"><span class="codenumber">23.1</span> <span class="title">Field Automorphisms</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-section-field-automorphisms.html#galois-subsection-separable-extensions" class="internal"><span class="title">Separable Extensions</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="galois-section-fund-theorem-galois-theory.html" class="internal"><span class="codenumber">23.2</span> <span class="title">The Fundamental Theorem</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-section-fund-theorem-galois-theory.html#galois-subsection-historical-note" class="internal"><span class="title">Historical Note</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="galois-section-applications.html" class="internal"><span class="codenumber">23.3</span> <span class="title">Applications</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-section-applications.html#galois-subsection-solvable-by-radicals" class="internal"><span class="title">Solvability by Radicals</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-section-applications.html#galois-subsection-quintic" class="internal"><span class="title">Insolvability of the Quintic</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-section-applications.html#galois-subsection-fun-theorem-of-algebra" class="internal"><span class="title">The Fundamental Theorem of Algebra</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-reading-questions"><div class="toc-title-box"><a href="galois-6.html" class="internal"><span class="codenumber">23.4</span> <span class="title">Reading Questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="galois-exercises.html" class="internal"><span class="codenumber">23.5</span> <span class="title">Exercises</span></a></div></li>
+<li class="toc-item toc-references"><div class="toc-title-box"><a href="galois-references.html" class="internal"><span class="codenumber">23.6</span> <span class="title">References and Suggested Readings</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="galois-sage.html" class="internal"><span class="codenumber">23.7</span> <span class="title">Sage</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-sage.html#galois-sage-3" class="internal"><span class="title">Galois Groups</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-sage.html#galois-sage-4" class="internal"><span class="title">Fixed Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-sage.html#galois-sage-5" class="internal"><span class="title">Galois Correspondence</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="galois-sage.html#galois-sage-6" class="internal"><span class="title">Normal Extensions</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="galois-sage-exercises.html" class="internal"><span class="codenumber">23.8</span> <span class="title">Sage Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Reference</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="appendix-gfdl.html" class="internal"><span class="codenumber">A</span> <span class="title">GNU Free Documentation License</span></a></div></li>
+<li class="toc-item toc-solutions"><div class="toc-title-box"><a href="backmatter-3.html" class="internal"><span class="codenumber">B</span> <span class="title">Hints and Answers to Selected Exercises</span></a></div></li>
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="backmatter-4.html" class="internal"><span class="codenumber">C</span> <span class="title">Notation</span></a></div></li>
+<li class="toc-item toc-index"><div class="toc-title-box"><a href="backmatter-5.html" class="internal"><span class="title">Index</span></a></div></li>
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="backmatter-6.html" class="internal"><span class="title">Colophon</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="boolean-section-boolean-algebras" data-permid="zit"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space"> </span><span class="codenumber">19.2</span><span class="space"> </span><span class="title">Boolean Algebras</span>
+</h2>
+<section class="introduction" id="boolean-section-boolean-algebras-2" data-permid="IgG"><div class="para" id="boolean-section-boolean-algebras-2-1" data-permid="Kdk">Let us investigate the example of the power set, <span class="process-math">\({\mathcal P}(X)\text{,}\)</span> of a set <span class="process-math">\(X\)</span> more closely. The power set is a lattice that is ordered by inclusion. By the definition of the power set, the largest element in <span class="process-math">\({\mathcal P}(X)\)</span> is <span class="process-math">\(X\)</span> itself and the smallest element is <span class="process-math">\(\emptyset\text{,}\)</span> the empty set. For any set <span class="process-math">\(A\)</span> in <span class="process-math">\({\mathcal P}(X)\text{,}\)</span> we know that <span class="process-math">\(A \cap X = A\)</span> and <span class="process-math">\(A \cup \emptyset = A\text{.}\)</span> This suggests the following definition for lattices. An element <span class="process-math">\(I\)</span> in a poset <span class="process-math">\(X\)</span> is a <dfn class="terminology">largest element</dfn> if <span class="process-math">\(a \preceq I\)</span> for all <span class="process-math">\(a \in X\text{.}\)</span>  An element <span class="process-math">\(O\)</span> is a <dfn class="terminology">smallest element</dfn> of <span class="process-math">\(X\)</span> if <span class="process-math">\(O \preceq a\)</span> for all <span class="process-math">\(a \in X\text{.}\)</span> </div> <div class="para logical" id="boolean-section-boolean-algebras-2-2" data-permid="qkt">
+<div class="para">Let <span class="process-math">\(A\)</span> be in <span class="process-math">\({\mathcal P}(X)\text{.}\)</span> Recall that the complement of <span class="process-math">\(A\)</span> is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A' = X \setminus A = \{ x : x \in X \text{ and } x \notin A \}\text{.}
+\end{equation*}
+</div>
+<div class="para">We know that <span class="process-math">\(A \cup A' = X\)</span> and <span class="process-math">\(A \cap A' = \emptyset\text{.}\)</span> We can generalize this example for lattices. A lattice <span class="process-math">\(L\)</span> with a largest element <span class="process-math">\(I\)</span> and a smallest element <span class="process-math">\(O\)</span> is <dfn class="terminology">complemented</dfn> if for each <span class="process-math">\(a \in L\text{,}\)</span> there exists an <span class="process-math">\(a'\)</span> such that <span class="process-math">\(a \vee a' = I\)</span> and <span class="process-math">\(a \wedge a' = O\text{.}\)</span> </div>
+</div> <div class="para logical" id="boolean-section-boolean-algebras-2-3" data-permid="WrC">
+<div class="para">In a lattice <span class="process-math">\(L\text{,}\)</span> the binary operations <span class="process-math">\(\vee\)</span> and <span class="process-math">\(\wedge\)</span> satisfy commutative and associative laws; however, they need not satisfy the distributive law</div>
+<div class="displaymath process-math">
+\begin{equation*}
+a \wedge ( b \vee c ) = (a \wedge b ) \vee ( a \wedge c );
+\end{equation*}
+</div>
+<div class="para">however, in <span class="process-math">\({\mathcal P}(X)\)</span> the distributive law is satisfied since</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A \cap ( B \cup C ) = (A \cap B ) \cup ( A \cap C )
+\end{equation*}
+</div>
+<div class="para">for <span class="process-math">\(A, B, C \in {\mathcal P}(X)\text{.}\)</span> We will say that a lattice <span class="process-math">\(L\)</span> is <dfn class="terminology">distributive</dfn> if the following distributive law holds:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+a \wedge ( b \vee c ) = (a \wedge b ) \vee ( a \wedge c )
+\end{equation*}
+</div>
+<div class="para">for all <span class="process-math">\(a, b, c \in L\text{.}\)</span>
+</div>
+</div> <article class="theorem theorem-like" id="boolean-theorem-distributive-lattice" data-permid="riv"><h3 class="heading">
+<span class="type">Theorem</span><span class="space"> </span><span class="codenumber">19.15</span><span class="period">.</span>
+</h3>
+<div class="para logical" id="boolean-theorem-distributive-lattice-1-1" data-permid="yUl">
+<div class="para">A lattice <span class="process-math">\(L\)</span> is distributive if and only if</div>
+<div class="displaymath process-math">
+\begin{equation*}
+a \vee ( b \wedge c ) = ( a \vee b ) \wedge ( a \vee c )
+\end{equation*}
+</div>
+<div class="para">for all <span class="process-math">\(a, b, c \in L\text{.}\)</span>
+</div>
+</div></article><details id="boolean-theorem-distributive-lattice-2" data-permid="sXI" class="hiddenproof born-hidden-knowl"><summary><h3 class="heading"><span class="type">Proof<span class="period">.</span></span></h3></summary><article class="hiddenproof"><div class="para logical" id="boolean-theorem-distributive-lattice-2-1" data-permid="MnW">
+<div class="para">Let us assume that <span class="process-math">\(L\)</span> is a distributive lattice.</div>
+<div class="displaymath process-math" id="boolean-theorem-distributive-lattice-2-1-2" data-permid="TLr">
+\begin{align*}
+a \vee ( b \wedge c ) &amp; = [a \vee (a \wedge c) ] \vee ( b \wedge c )\\
+&amp; = a \vee [(a \wedge c)  \vee ( b \wedge c )]\\
+&amp; = a \vee [(c \wedge a) \vee ( c \wedge b )]\\
+&amp; = a \vee [c \wedge ( a \vee b )]\\
+&amp; = a \vee [( a  \vee b ) \wedge c ]\\
+&amp; = [( a \vee b ) \wedge a ] \vee [(a \vee b) \wedge c ]\\
+&amp; = ( a \vee b ) \wedge ( a \vee c )\text{.}
+\end{align*}
+</div>
+<div class="para">The converse follows directly from the Duality Principle.</div>
+</div></article></details> <div class="para" id="boolean-section-boolean-algebras-2-5" data-permid="CyL">A <dfn class="terminology">Boolean algebra</dfn> is a lattice <span class="process-math">\(B\)</span> with a greatest element <span class="process-math">\(I\)</span> and a smallest element <span class="process-math">\(O\)</span> such that <span class="process-math">\(B\)</span> is both distributive and complemented. The power set of <span class="process-math">\(X\text{,}\)</span> <span class="process-math">\({\mathcal P}(X)\text{,}\)</span> is our prototype for a Boolean algebra. As it turns out, it is also one of the most important Boolean algebras. The following theorem allows us to characterize Boolean algebras in terms of the binary relations <span class="process-math">\(\vee\)</span> and <span class="process-math">\(\wedge\)</span> without mention of the fact that a Boolean algebra is a poset.</div> <article class="theorem theorem-like" id="boolean-section-boolean-algebras-2-6" data-permid="XpE"><h3 class="heading">
+<span class="type">Theorem</span><span class="space"> </span><span class="codenumber">19.16</span><span class="period">.</span>
+</h3>
+<div class="para logical" id="boolean-section-boolean-algebras-2-6-1-1" data-permid="fbu">
+<div class="para">A set <span class="process-math">\(B\)</span> is a Boolean algebra if and only if there exist binary operations <span class="process-math">\(\vee\)</span> and <span class="process-math">\(\wedge\)</span> on <span class="process-math">\(B\)</span> satisfying the following axioms.</div>
+<ol class="decimal">
+<li id="boolean-section-boolean-algebras-2-6-1-1-5-1" data-permid="pHD"><div class="para" id="boolean-section-boolean-algebras-2-6-1-1-5-1-1" data-permid="sgK">
+<span class="process-math">\(a \vee b = b \vee a\)</span> and <span class="process-math">\(a \wedge b = b \wedge a\)</span> for <span class="process-math">\(a, b \in B\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-6-1-1-5-2" data-permid="VOM"><div class="para" id="boolean-section-boolean-algebras-2-6-1-1-5-2-1" data-permid="YnT">
+<span class="process-math">\(a \vee ( b \vee c) = (a \vee b) \vee c\)</span> and <span class="process-math">\(a \wedge ( b \wedge c) = (a \wedge b) \wedge c\)</span> for <span class="process-math">\(a,
+b, c \in B\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-6-1-1-5-3" data-permid="BVV"><div class="para" id="boolean-section-boolean-algebras-2-6-1-1-5-3-1" data-permid="Evc">
+<span class="process-math">\(a \wedge ( b \vee c ) = (a \wedge b ) \vee ( a \wedge c )\)</span> and <span class="process-math">\(a \vee ( b \wedge c ) = (a \vee b ) \wedge ( a \vee c )\)</span> for <span class="process-math">\(a,
+b, c \in B\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-6-1-1-5-4" data-permid="ide"><div class="para" id="boolean-section-boolean-algebras-2-6-1-1-5-4-1" data-permid="kCl">There exist elements <span class="process-math">\(I\)</span> and <span class="process-math">\(O\)</span> such that <span class="process-math">\(a \vee O = a\)</span> and <span class="process-math">\(a \wedge I = a\)</span> for all <span class="process-math">\(a \in B\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-6-1-1-5-5" data-permid="Okn"><div class="para" id="boolean-section-boolean-algebras-2-6-1-1-5-5-1" data-permid="QJu">For every <span class="process-math">\(a \in B\)</span> there exists an <span class="process-math">\(a' \in B\)</span> such that <span class="process-math">\(a \vee a' = I\)</span> and <span class="process-math">\(a \wedge a' = O\text{.}\)</span>
+</div></li>
+</ol>
+</div></article><details id="boolean-section-boolean-algebras-2-6-2" data-permid="ZeR" class="hiddenproof born-hidden-knowl"><summary><h3 class="heading"><span class="type">Proof<span class="period">.</span></span></h3></summary><article class="hiddenproof"><div class="para logical" id="boolean-section-boolean-algebras-2-6-2-1" data-permid="svf">
+<div class="para">Let <span class="process-math">\(B\)</span> be a set satisfying (1)–(5) in the theorem. One of the idempotent laws is satisfied since</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/boolean-theorem-partial-order.html" id="boolean-section-boolean-algebras-2-6-2-1-3" data-permid="fZJ">
+\begin{align*}
+a &amp; = a \vee O\\
+&amp; = a \vee (a \wedge a')\\
+&amp; = (a \vee a) \wedge (a \vee a')\\
+&amp; = (a \vee a ) \wedge I\\
+&amp; = a \vee a\text{.}
+\end{align*}
+</div>
+<div class="para">Observe that</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/boolean-theorem-partial-order.html">
+\begin{equation*}
+I \vee b = (b \vee b' ) \vee b = (b' \vee b ) \vee b = b' \vee (b \vee b) = b' \vee b = I\text{.}
+\end{equation*}
+</div>
+<div class="para">Consequently, the first of the two absorption laws holds, since</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/boolean-theorem-partial-order.html" id="boolean-section-boolean-algebras-2-6-2-1-5" data-permid="MgS">
+\begin{align*}
+a \vee (a \wedge b) &amp; = (a \wedge I) \vee (a \wedge b)\\
+&amp; = a \wedge (I \vee b)\\
+&amp; = a  \wedge I\\
+&amp; = a\text{.}
+\end{align*}
+</div>
+<div class="para">The other idempotent and absorption laws are proven similarly. Since <span class="process-math">\(B\)</span> also satisfies (1)–(3), the conditions of <a href="" class="xref" data-knowl="./knowl/xref/boolean-theorem-partial-order.html" title="Theorem 19.14">Theorem 19.14</a> are met; therefore, <span class="process-math">\(B\)</span> must be a lattice. Condition (4) tells us that <span class="process-math">\(B\)</span> is a distributive lattice.</div>
+</div> <div class="para logical" id="boolean-section-boolean-algebras-2-6-2-2" data-permid="YCo">
+<div class="para">For <span class="process-math">\(a \in B\text{,}\)</span> <span class="process-math">\(O \vee a = a\text{;}\)</span> hence, <span class="process-math">\(O \preceq a\)</span> and <span class="process-math">\(O\)</span> is the smallest element in <span class="process-math">\(B\text{.}\)</span> To show that <span class="process-math">\(I\)</span> is the largest element in <span class="process-math">\(B\text{,}\)</span> we will first show that <span class="process-math">\(a \vee b = b\)</span> is equivalent to <span class="process-math">\(a \wedge b = a\text{.}\)</span> Since <span class="process-math">\(a \vee I = a\)</span> for all <span class="process-math">\(a \in B\text{,}\)</span> using the absorption laws we can determine that</div>
+<div class="displaymath process-math">
+\begin{equation*}
+a \vee I =(a \wedge I) \vee I = I \vee ( I \wedge a) = I
+\end{equation*}
+</div>
+<div class="para">or <span class="process-math">\(a \preceq I\)</span> for all <span class="process-math">\(a\)</span> in <span class="process-math">\(B\text{.}\)</span> Finally, since we know that <span class="process-math">\(B\)</span> is complemented by (5), <span class="process-math">\(B\)</span> must be a Boolean algebra.</div>
+</div> <div class="para" id="boolean-section-boolean-algebras-2-6-2-3" data-permid="EJx">Conversely, suppose that <span class="process-math">\(B\)</span> is a Boolean algebra. Let <span class="process-math">\(I\)</span> and <span class="process-math">\(O\)</span> be the greatest and least elements in <span class="process-math">\(B\text{,}\)</span> respectively. If we define <span class="process-math">\(a \vee b\)</span> and <span class="process-math">\(a \wedge b\)</span> as least upper and greatest lower bounds of <span class="process-math">\(\{ a, b\}\text{,}\)</span> then <span class="process-math">\(B\)</span> is a Boolean algebra by <a href="" class="xref" data-knowl="./knowl/xref/boolean-theorem-partial-order.html" title="Theorem 19.14">Theorem 19.14</a>, <a href="" class="xref" data-knowl="./knowl/xref/boolean-theorem-distributive-lattice.html" title="Theorem 19.15">Theorem 19.15</a>, and our hypothesis.</div></article></details> <div class="para" id="boolean-section-boolean-algebras-2-7" data-permid="iFU">Many other identities hold in Boolean algebras. Some of these identities are listed in the following theorem.</div> <article class="theorem theorem-like" id="boolean-section-boolean-algebras-2-8" data-permid="DwN"><h3 class="heading">
+<span class="type">Theorem</span><span class="space"> </span><span class="codenumber">19.17</span><span class="period">.</span>
+</h3>
+<div class="para logical" id="boolean-section-boolean-algebras-2-8-1-1" data-permid="LiD">
+<div class="para">Let <span class="process-math">\(B\)</span> be a Boolean algebra. Then</div>
+<ol class="decimal">
+<li id="boolean-section-boolean-algebras-2-8-1-1-2-1" data-permid="urw"><div class="para" id="boolean-section-boolean-algebras-2-8-1-1-2-1-1" data-permid="wQD">
+<span class="process-math">\(a \vee I = I\)</span> and <span class="process-math">\(a \wedge O = O\)</span> for all <span class="process-math">\(a \in B\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-8-1-1-2-2" data-permid="ayF"><div class="para" id="boolean-section-boolean-algebras-2-8-1-1-2-2-1" data-permid="cXM">If <span class="process-math">\(a \vee b = a \vee c\)</span> and <span class="process-math">\(a \wedge b = a \wedge c\)</span> for <span class="process-math">\(a,
+b, c \in B\text{,}\)</span> then <span class="process-math">\(b = c\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-8-1-1-2-3" data-permid="GFO"><div class="para" id="boolean-section-boolean-algebras-2-8-1-1-2-3-1" data-permid="JeV">If <span class="process-math">\(a \vee b = I\)</span> and <span class="process-math">\(a \wedge b = O\text{,}\)</span> then <span class="process-math">\(b = a'\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-8-1-1-2-4" data-permid="mMX"><div class="para" id="boolean-section-boolean-algebras-2-8-1-1-2-4-1" data-permid="pme">
+<span class="process-math">\((a')'=a\)</span> for all <span class="process-math">\(a \in B\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-8-1-1-2-5" data-permid="SUg"><div class="para" id="boolean-section-boolean-algebras-2-8-1-1-2-5-1" data-permid="Vtn">
+<span class="process-math">\(I' = O\)</span> and <span class="process-math">\(O' = I\text{.}\)</span>
+</div></li>
+<li id="boolean-section-boolean-algebras-2-8-1-1-2-6" data-permid="zbp"><div class="para" id="boolean-section-boolean-algebras-2-8-1-1-2-6-1" data-permid="BAw">
+<span class="process-math">\((a \vee b)' = a' \wedge b'\)</span> and <span class="process-math">\((a \wedge b)' = a' \vee b'\)</span> (De Morgan’s Laws).</div></li>
+</ol>
+</div></article><details id="boolean-section-boolean-algebras-2-8-2" data-permid="Fma" class="hiddenproof born-hidden-knowl"><summary><h3 class="heading"><span class="type">Proof<span class="period">.</span></span></h3></summary><article class="hiddenproof"><div class="para logical" id="boolean-section-boolean-algebras-2-8-2-1" data-permid="kQG">
+<div class="para">We will prove only (2). The rest of the identities are left as exercises. For <span class="process-math">\(a \vee b = a \vee c\)</span> and <span class="process-math">\(a \wedge b = a \wedge c\text{,}\)</span> we have</div>
+<div class="displaymath process-math" id="boolean-section-boolean-algebras-2-8-2-1-3" data-permid="ECt">
+\begin{align*}
+b &amp; = b \vee (b \wedge a)\\
+&amp; = b \vee (a \wedge b)\\
+&amp; = b \vee (a \wedge c)\\
+&amp; = ( b \vee a) \wedge ( b \vee c)\\
+&amp; = ( a \vee b) \wedge ( b \vee c)\\
+&amp; = ( a \vee c) \wedge ( b \vee c)\\
+&amp; = ( c \vee a ) \wedge ( c\vee b )\\
+&amp; = c \vee (a \wedge b)\\
+&amp; = c \vee ( a \wedge c )\\
+&amp; = c \vee ( c \wedge a )\\
+&amp; = c\text{.}
+\end{align*}
+</div>
+</div></article></details></section><section class="subsection" id="boolean-subsection-finite-algebras" data-permid="pOH"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space"> </span><span class="codenumber"></span><span class="space"> </span><span class="title">Finite Boolean Algebras</span>
+</h3>
+<div class="para" id="boolean-subsection-finite-algebras-2" data-permid="VWd">A Boolean algebra is a <dfn class="terminology">finite Boolean algebra</dfn> if it contains a finite number of elements as a set. Finite Boolean algebras are particularly nice since we can classify them up to isomorphism.</div>
+<div class="para logical" id="boolean-subsection-finite-algebras-3" data-permid="Cdm">
+<div class="para">Let <span class="process-math">\(B\)</span> and <span class="process-math">\(C\)</span> be Boolean algebras. A bijective map <span class="process-math">\(\phi : B \rightarrow C\)</span> is an <dfn class="terminology">isomorphism</dfn> of Boolean algebras  if</div>
+<div class="displaymath process-math" id="boolean-subsection-finite-algebras-3-7" data-permid="kJC">
+\begin{align*}
+\phi( a \vee b ) &amp; = \phi(a) \vee \phi(b)\\
+\phi( a \wedge b ) &amp; = \phi(a) \wedge \phi(b)
+\end{align*}
+</div>
+<div class="para">for all <span class="process-math">\(a\)</span> and <span class="process-math">\(b\)</span> in <span class="process-math">\(B\text{.}\)</span>
+</div>
+</div>
+<div class="para" id="boolean-subsection-finite-algebras-4" data-permid="ikv">We will show that any finite Boolean algebra is isomorphic to the Boolean algebra obtained by taking the power set of some finite set <span class="process-math">\(X\text{.}\)</span> We will need a few lemmas and definitions before we prove this result. Let <span class="process-math">\(B\)</span> be a finite Boolean algebra. An element <span class="process-math">\(a \in B\)</span> is an <dfn class="terminology">atom</dfn> of <span class="process-math">\(B\)</span> if <span class="process-math">\(a \neq O\)</span> and <span class="process-math">\(a \wedge b = a\)</span> for all <span class="process-math">\(b \in B\)</span> with <span class="process-math">\(b \neq O\text{.}\)</span> Equivalently, <span class="process-math">\(a\)</span> is an atom of <span class="process-math">\(B\)</span> if there is no <span class="process-math">\(b \in B\)</span> with <span class="process-math">\(b \neq O\)</span> distinct from <span class="process-math">\(a\)</span> such that <span class="process-math">\(O \preceq b \preceq a\text{.}\)</span>
+</div>
+<article class="lemma theorem-like" id="boolean-subsection-finite-algebras-5" data-permid="tth"><h4 class="heading">
+<span class="type">Lemma</span><span class="space"> </span><span class="codenumber">19.18</span><span class="period">.</span>
+</h4>
+<div class="para" id="boolean-subsection-finite-algebras-5-1-1" data-permid="DEe">Let <span class="process-math">\(B\)</span> be a finite Boolean algebra. If <span class="process-math">\(b\)</span> is a element of <span class="process-math">\(B\)</span> with <span class="process-math">\(b \neq O\text{,}\)</span> then there is an atom <span class="process-math">\(a\)</span> in <span class="process-math">\(B\)</span> such that <span class="process-math">\(a \preceq b\text{.}\)</span>
+</div></article><details id="boolean-subsection-finite-algebras-5-2" data-permid="RAs" class="hiddenproof born-hidden-knowl"><summary><h4 class="heading"><span class="type">Proof<span class="period">.</span></span></h4></summary><article class="hiddenproof"><div class="para logical" id="boolean-subsection-finite-algebras-5-2-1" data-permid="QXP">
+<div class="para">If <span class="process-math">\(b\)</span> is an atom, let <span class="process-math">\(a =b\text{.}\)</span> Otherwise, choose an element <span class="process-math">\(b_1\text{,}\)</span> not equal to <span class="process-math">\(O\)</span> or <span class="process-math">\(b\text{,}\)</span> such that <span class="process-math">\(b_1 \preceq b\text{.}\)</span> We are guaranteed that this is possible since <span class="process-math">\(b\)</span> is not an atom. If <span class="process-math">\(b_1\)</span> is an atom, then we are done. If not, choose <span class="process-math">\(b_2\text{,}\)</span> not equal to <span class="process-math">\(O\)</span> or <span class="process-math">\(b_1\text{,}\)</span> such that  <span class="process-math">\(b_2 \preceq b_1\text{.}\)</span> Again, if <span class="process-math">\(b_2\)</span> is an atom, let <span class="process-math">\(a = b_2\text{.}\)</span> Continuing this process, we can obtain a chain</div>
+<div class="displaymath process-math">
+\begin{equation*}
+O \preceq \cdots \preceq b_3 \preceq b_2 \preceq b_1 \preceq b\text{.}
+\end{equation*}
+</div>
+<div class="para">Since <span class="process-math">\(B\)</span> is a finite Boolean algebra, this chain must be finite. That is, for some <span class="process-math">\(k\text{,}\)</span> <span class="process-math">\(b_k\)</span> is an atom. Let <span class="process-math">\(a = b_k\text{.}\)</span>
+</div>
+</div></article></details><article class="lemma theorem-like" id="boolean-lemma-zero-vee" data-permid="ZAq"><h4 class="heading">
+<span class="type">Lemma</span><span class="space"> </span><span class="codenumber">19.19</span><span class="period">.</span>
+</h4>
+<div class="para" id="boolean-lemma-zero-vee-1-1" data-permid="jLn">Let <span class="process-math">\(a\)</span> and <span class="process-math">\(b\)</span> be atoms in a finite Boolean algebra <span class="process-math">\(B\)</span> such that <span class="process-math">\(a \neq b\text{.}\)</span> Then <span class="process-math">\(a \wedge b = O\text{.}\)</span>
+</div></article><details id="boolean-lemma-zero-vee-2" data-permid="xHB" class="hiddenproof born-hidden-knowl"><summary><h4 class="heading"><span class="type">Proof<span class="period">.</span></span></h4></summary><article class="hiddenproof"><div class="para" id="boolean-lemma-zero-vee-2-1" data-permid="xeY">Since <span class="process-math">\(a \wedge b\)</span> is the greatest lower bound of <span class="process-math">\(a\)</span> and <span class="process-math">\(b\text{,}\)</span> we know that <span class="process-math">\(a \wedge b \preceq a\text{.}\)</span> Hence, either <span class="process-math">\(a \wedge b = a\)</span> or <span class="process-math">\(a \wedge b = O\text{.}\)</span> However, if <span class="process-math">\(a \wedge b = a\text{,}\)</span> then either <span class="process-math">\(a \preceq b\)</span> or <span class="process-math">\(a = O\text{.}\)</span> In either case we have a contradiction because <span class="process-math">\(a\)</span> and <span class="process-math">\(b\)</span> are both atoms; therefore, <span class="process-math">\(a \wedge b = O\text{.}\)</span>
+</div></article></details><article class="lemma theorem-like" id="boolean-lemma-partial-order-equivalence" data-permid="FHz"><h4 class="heading">
+<span class="type">Lemma</span><span class="space"> </span><span class="codenumber">19.20</span><span class="period">.</span>
+</h4>
+<div class="para logical" id="boolean-lemma-partial-order-equivalence-1-1" data-permid="PSw">
+<div class="para">Let <span class="process-math">\(B\)</span> be a Boolean algebra and <span class="process-math">\(a, b \in B\text{.}\)</span> The following statements are equivalent.</div>
+<ol class="decimal">
+<li id="boolean-lemma-partial-order-equivalence-1-1-3-1" data-permid="fiy"><div class="para" id="boolean-lemma-partial-order-equivalence-1-1-3-1-1" data-permid="hHF"><span class="process-math">\(a \preceq b\text{.}\)</span></div></li>
+<li id="boolean-lemma-partial-order-equivalence-1-1-3-2" data-permid="LpH"><div class="para" id="boolean-lemma-partial-order-equivalence-1-1-3-2-1" data-permid="NOO"><span class="process-math">\(a \wedge b' = O\text{.}\)</span></div></li>
+<li id="boolean-lemma-partial-order-equivalence-1-1-3-3" data-permid="rwQ"><div class="para" id="boolean-lemma-partial-order-equivalence-1-1-3-3-1" data-permid="tVX"><span class="process-math">\(a' \vee b = I\text{.}\)</span></div></li>
+</ol>
+</div></article><details id="boolean-lemma-partial-order-equivalence-2" data-permid="dOK" class="hiddenproof born-hidden-knowl"><summary><h4 class="heading"><span class="type">Proof<span class="period">.</span></span></h4></summary><article class="hiddenproof"><div class="para logical" id="boolean-lemma-partial-order-equivalence-2-1" data-permid="dmh">
+<div class="para">(1) <span class="process-math">\(\Rightarrow\)</span> (2). If <span class="process-math">\(a \preceq b\text{,}\)</span> then <span class="process-math">\(a \vee b = b\text{.}\)</span> Therefore,</div>
+<div class="displaymath process-math" id="boolean-lemma-partial-order-equivalence-2-1-4" data-permid="wXU">
+\begin{align*}
+a \wedge b' &amp; = a \wedge (a \vee b)'\\
+&amp; = a \wedge ( a' \wedge b')\\
+&amp; = ( a \wedge a') \wedge b'\\
+&amp; = O \wedge b'\\
+&amp; = O\text{.}
+\end{align*}
+</div>
+</div> <div class="para" id="boolean-lemma-partial-order-equivalence-2-2" data-permid="Jtq">(2) <span class="process-math">\(\Rightarrow\)</span> (3). If <span class="process-math">\(a \wedge b' = O\text{,}\)</span> then <span class="process-math">\(a' \vee b = (a \wedge b')' = O' = I\text{.}\)</span>
+</div> <div class="para logical" id="boolean-lemma-partial-order-equivalence-2-3" data-permid="pAz">
+<div class="para">(3) <span class="process-math">\(\Rightarrow\)</span> (1). If <span class="process-math">\(a' \vee b = I\text{,}\)</span> then</div>
+<div class="displaymath process-math" id="boolean-lemma-partial-order-equivalence-2-3-3" data-permid="dfd">
+\begin{align*}
+a &amp; =  a \wedge (a' \vee b)\\
+&amp; =  (a \wedge a') \vee (a  \wedge  b)\\
+&amp; = O \vee (a  \wedge  b)\\
+&amp; = a \wedge b\text{.}
+\end{align*}
+</div>
+<div class="para">Thus, <span class="process-math">\(a \preceq b\text{.}\)</span>
+</div>
+</div></article></details><article class="lemma theorem-like" id="boolean-subsection-finite-algebras-8" data-permid="lOI"><h4 class="heading">
+<span class="type">Lemma</span><span class="space"> </span><span class="codenumber">19.21</span><span class="period">.</span>
+</h4>
+<div class="para" id="boolean-subsection-finite-algebras-8-1-1" data-permid="vZF">Let <span class="process-math">\(B\)</span> be a Boolean algebra and <span class="process-math">\(b\)</span> and <span class="process-math">\(c\)</span> be elements in <span class="process-math">\(B\)</span> such that <span class="process-math">\(b \not\preceq c\text{.}\)</span> Then there exists an atom <span class="process-math">\(a \in B\)</span> such that <span class="process-math">\(a \preceq b\)</span> and <span class="process-math">\(a \not\preceq c\text{.}\)</span>
+</div></article><details id="boolean-subsection-finite-algebras-8-2" data-permid="JVT" class="hiddenproof born-hidden-knowl"><summary><h4 class="heading"><span class="type">Proof<span class="period">.</span></span></h4></summary><article class="hiddenproof"><div class="para" id="boolean-subsection-finite-algebras-8-2-1" data-permid="VHI">By <a href="" class="xref" data-knowl="./knowl/xref/boolean-lemma-partial-order-equivalence.html" title="Lemma 19.20">Lemma 19.20</a>, <span class="process-math">\(b \wedge c' \neq O\text{.}\)</span> Hence, there exists an atom <span class="process-math">\(a\)</span> such that <span class="process-math">\(a \preceq b \wedge c'\text{.}\)</span> Consequently, <span class="process-math">\(a \preceq b\)</span> and <span class="process-math">\(a \not\preceq c\text{.}\)</span>
+</div></article></details><article class="lemma theorem-like" id="lemma-atoms" data-permid="RVR"><h4 class="heading">
+<span class="type">Lemma</span><span class="space"> </span><span class="codenumber">19.22</span><span class="period">.</span>
+</h4>
+<div class="para" id="lemma-atoms-1-1" data-permid="cgO">Let <span class="process-math">\(b \in B\)</span> and <span class="process-math">\(a_1, \ldots,
+a_n\)</span> be the atoms of <span class="process-math">\(B\)</span> such that <span class="process-math">\(a_i \preceq b\text{.}\)</span> Then <span class="process-math">\(b = a_1 \vee \cdots \vee a_n\text{.}\)</span> Furthermore, if <span class="process-math">\(a, a_1, \ldots,
+a_n\)</span> are atoms of <span class="process-math">\(B\)</span> such that <span class="process-math">\(a \preceq b\text{,}\)</span> <span class="process-math">\(a_i \preceq b\text{,}\)</span> and <span class="process-math">\(b = a \vee a_1 \vee \cdots \vee a_n\text{,}\)</span> then <span class="process-math">\(a = a_i\)</span> for some <span class="process-math">\(i = 1, \ldots, n\text{.}\)</span>
+</div></article><details id="lemma-atoms-2" data-permid="qdc" class="hiddenproof born-hidden-knowl"><summary><h4 class="heading"><span class="type">Proof<span class="period">.</span></span></h4></summary><article class="hiddenproof"><div class="para" id="lemma-atoms-2-1" data-permid="BOR">Let <span class="process-math">\(b_1 = a_1 \vee \cdots \vee a_n\text{.}\)</span> Since <span class="process-math">\(a_i \preceq b\)</span> for each <span class="process-math">\(i\text{,}\)</span> we know that <span class="process-math">\(b_1 \preceq b\text{.}\)</span> If we can show that <span class="process-math">\(b \preceq b_1\text{,}\)</span> then the lemma is true by antisymmetry. Assume <span class="process-math">\(b \not\preceq b_1\text{.}\)</span> Then there exists an atom <span class="process-math">\(a\)</span> such that <span class="process-math">\(a \preceq b\)</span> and <span class="process-math">\(a \not\preceq b_1\text{.}\)</span> Since <span class="process-math">\(a\)</span> is an atom and <span class="process-math">\(a \preceq b\text{,}\)</span> we can deduce that <span class="process-math">\(a = a_i\)</span> for some <span class="process-math">\(a_i\text{.}\)</span> However, this is impossible since <span class="process-math">\(a \preceq b_1\text{.}\)</span> Therefore, <span class="process-math">\(b \preceq b_1\text{.}\)</span>
+</div> <div class="para logical" id="lemma-atoms-2-2" data-permid="hWa">
+<div class="para">Now suppose that <span class="process-math">\(b = a_1 \vee \cdots \vee a_n\text{.}\)</span> If <span class="process-math">\(a\)</span> is an atom less than <span class="process-math">\(b\text{,}\)</span>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/boolean-lemma-zero-vee.html">
+\begin{equation*}
+a = a \wedge b  = a \wedge( a_1 \vee \cdots \vee a_n ) = (a \wedge a_1) \vee \cdots \vee ( a \wedge a_n )\text{.}
+\end{equation*}
+</div>
+<div class="para">But each term is <span class="process-math">\(O\)</span> or <span class="process-math">\(a\)</span> with <span class="process-math">\(a \wedge a_i\)</span> occurring for only one <span class="process-math">\(a_i\text{.}\)</span> Hence, by <a href="" class="xref" data-knowl="./knowl/xref/boolean-lemma-zero-vee.html" title="Lemma 19.19">Lemma 19.19</a>, <span class="process-math">\(a = a_i\)</span> for some <span class="process-math">\(i\text{.}\)</span>
+</div>
+</div></article></details><article class="theorem theorem-like" id="boolean-theorem-classification-boolean-algebra" data-permid="NlY"><h4 class="heading">
+<span class="type">Theorem</span><span class="space"> </span><span class="codenumber">19.23</span><span class="period">.</span>
+</h4>
+<div class="para" id="boolean-theorem-classification-boolean-algebra-1-1" data-permid="rpM">Let <span class="process-math">\(B\)</span> be a finite Boolean algebra. Then there exists a set <span class="process-math">\(X\)</span> such that <span class="process-math">\(B\)</span> is isomorphic to <span class="process-math">\({\mathcal P}(X)\text{.}\)</span>
+</div></article><details id="boolean-theorem-classification-boolean-algebra-2" data-permid="ltj" class="hiddenproof born-hidden-knowl"><summary><h4 class="heading"><span class="type">Proof<span class="period">.</span></span></h4></summary><article class="hiddenproof"><div class="para logical" id="boolean-theorem-classification-boolean-algebra-2-1" data-permid="Odj">
+<div class="para">We will show that <span class="process-math">\(B\)</span> is isomorphic to <span class="process-math">\({\mathcal P}(X)\text{,}\)</span> where <span class="process-math">\(X\)</span> is the set of atoms of <span class="process-math">\(B\text{.}\)</span> Let <span class="process-math">\(a \in B\text{.}\)</span> By <a href="" class="xref" data-knowl="./knowl/xref/lemma-atoms.html" title="Lemma 19.22">Lemma 19.22</a>, we can write <span class="process-math">\(a\)</span> uniquely as <span class="process-math">\(a = a_1 \vee \cdots \vee a_n\)</span> for <span class="process-math">\(a_1, \ldots,
+a_n \in X\text{.}\)</span> Consequently, we can define a  map <span class="process-math">\(\phi : B \rightarrow {\mathcal P}(X)\)</span> by</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/lemma-atoms.html">
+\begin{equation*}
+\phi(a) = \phi(  a_1 \vee \cdots \vee a_n ) = \{a_1, \ldots, a_n \}\text{.}
+\end{equation*}
+</div>
+<div class="para">Clearly, <span class="process-math">\(\phi\)</span> is onto.</div>
+</div> <div class="para" id="boolean-theorem-classification-boolean-algebra-2-2" data-permid="uks">Now let <span class="process-math">\(a = a_1 \vee \cdots \vee a_n\)</span> and <span class="process-math">\(b = b_1 \vee \cdots \vee b_m\)</span> be elements in <span class="process-math">\(B\text{,}\)</span> where each <span class="process-math">\(a_i\)</span> and each <span class="process-math">\(b_i\)</span> is an atom. If <span class="process-math">\(\phi(a) = \phi(b)\text{,}\)</span> then <span class="process-math">\(\{a_1, \ldots, a_n \} = \{b_1, \ldots,
+b_m \}\)</span> and <span class="process-math">\(a = b\text{.}\)</span> Consequently, <span class="process-math">\(\phi\)</span> is injective.</div> <div class="para logical" id="boolean-theorem-classification-boolean-algebra-2-3" data-permid="arB">
+<div class="para">The join of <span class="process-math">\(a\)</span> and <span class="process-math">\(b\)</span> is preserved by <span class="process-math">\(\phi\)</span> since</div>
+<div class="displaymath process-math" id="boolean-theorem-classification-boolean-algebra-2-3-4" data-permid="VAE">
+\begin{align*}
+\phi(a \vee b) &amp; = \phi( a_1 \vee \cdots \vee a_n \vee b_1 \vee \cdots \vee b_m )\\
+&amp; = \{ a_1, \ldots, a_n, b_1, \ldots, b_m \}\\
+&amp; = \{ a_1, \ldots, a_n \} \cup \{ b_1, \ldots, b_m \}\\
+&amp; = \phi( a_1 \vee \cdots \vee a_n ) \cup \phi( b_1 \wedge \cdots \vee b_m )\\
+&amp; = \phi(a) \cup \phi(b)\text{.}
+\end{align*}
+</div>
+<div class="para">Similarly, <span class="process-math">\(\phi( a \wedge b ) = \phi(a) \cap \phi(b)\text{.}\)</span>
+</div>
+</div></article></details><div class="para" id="boolean-subsection-finite-algebras-11" data-permid="OrE">We leave the proof of the following corollary as an exercise.</div>
+<article class="corollary theorem-like" id="boolean-subsection-finite-algebras-12" data-permid="yda"><h4 class="heading">
+<span class="type">Corollary</span><span class="space"> </span><span class="codenumber">19.24</span><span class="period">.</span>
+</h4>
+<div class="para" id="boolean-subsection-finite-algebras-12-1-1" data-permid="InX">The order of any finite Boolean algebra must be <span class="process-math">\(2^n\)</span> for some positive integer <span class="process-math">\(n\text{.}\)</span>
+</div></article></section><div id="scprogresscontainer">You have attempted <span id="scprogresstotal"></span> of <span id="scprogressposs"></span> activities on this page.<div id="subchapterprogress" aria-label="Page progress"></div>
+</div></section></div>
+<div class="ptx-content-footer">
+<a class="previous-button button" href="boolean-section-lattices.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="boolean-section-algebra-of-circuits.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="338 3000 8772 6866"><g style="stroke-width:.025in; stroke:black; fill:none"><polyline points="472,3590 472,9732 " style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke:#000000;stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke:#000000;stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke:#000000;stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke:#000000;stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke:#000000;stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png"></a>
+</div>{% if show_ethical_ad %}<div style="width: 100%"><div data-ea-publisher="runestoneacademy" data-ea-type="image" style="display: flex; justify-content: center"></div></div>{% endif %}</body>
+</html>

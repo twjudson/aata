@@ -1,0 +1,2446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <runestone-services version="8.1.1"/>
+  <default-language>python</default-language>
+  <library-metadata publisher="pretext">
+    <title>Abstract Algebra</title>
+    <subtitle>Theory and Applications</subtitle>
+    <author>Thomas W. Judson</author>
+    <document-id edition="1">AATA</document-id>
+    <shelf>math</shelf>
+    <blurb>Abstract Algebra: Theory and Applications is an open-source textbook that is designed to teach the principles and theory of abstract algebra to college juniors and seniors in a rigorous manner. Its strengths include a wide range of exercises, both computational and theoretical, plus many non-trivial applications. The first half of the book presents group theory, through the Sylow theorems, with enough material for a semester-long course. The second half is suitable for a second semester and presents rings, integral domains, Boolean algebras, vector spaces, and fields, concluding with Galois Theory.  There is extensive complementary material and exercises using the open source mathematical system, Sage.</blurb>
+  </library-metadata>
+  <latex-macros>
+\newcommand{\identity}{\mathrm{id}}
+\newcommand{\notdivide}{\nmid}
+\newcommand{\notsubset}{\not\subset}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\gf}{\operatorname{GF}}
+\newcommand{\inn}{\operatorname{Inn}}
+\newcommand{\aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cis}{\operatorname{cis}}
+\newcommand{\chr}{\operatorname{char}}
+\newcommand{\Null}{\operatorname{Null}}
+\newcommand{\transpose}{\text{t}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+</latex-macros>
+  <webwork-version major="" minor=""/>
+  <chapter>
+    <id>sets</id>
+    <title>Preliminaries</title>
+    <number>1</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>sets-section-note-on-proofs</id>
+      <title>A Short Note on Proofs</title>
+      <number>1.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sets-section-sets-and-equivalence-relations</id>
+      <title>Sets and Equivalence Relations</title>
+      <number>1.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sets-5</id>
+      <title>Reading Questions</title>
+      <number>1.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 1.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sets-relations-maps">
+<div class="para" id="rq-sets-relations-maps-1-1">What do relations and mappings have in common?<div class="autopermalink" data-description="Paragraph"><a href="#rq-sets-relations-maps-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 1.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sets-relations-maps-difference">
+<div class="para" id="rq-sets-relations-maps-difference-1-1">What makes relations and mappings different?<div class="autopermalink" data-description="Paragraph"><a href="#rq-sets-relations-maps-difference-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 1.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sets-equiv-relation">
+<div class="para" id="rq-sets-equiv-relation-1-1">State carefully the three defining properties of an equivalence relation. In other words, do not just <em class="emphasis">name</em> the properties, give their definitions.<div class="autopermalink" data-description="Paragraph"><a href="#rq-sets-equiv-relation-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 1.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sets-partitions">
+<div class="para" id="rq-sets-partitions-1-1">What is the big deal about equivalence relations? (Hint: Partitions.)<div class="autopermalink" data-description="Paragraph"><a href="#rq-sets-partitions-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 1.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sets-set-equality">
+<div class="para" id="rq-sets-set-equality-1-1">Describe a general technique for proving that two sets are equal.<div class="autopermalink" data-description="Paragraph"><a href="#rq-sets-set-equality-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>sets-exercises</id>
+      <title>Exercises</title>
+      <number>1.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>sets-sage</id>
+      <title>Sage</title>
+      <number>1.6</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sets-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>1.7</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>integers</id>
+    <title>The Integers</title>
+    <number>2</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>integers-section-math-induction</id>
+      <title>Mathematical Induction</title>
+      <number>2.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>integers-section-division-algorithm</id>
+      <title>The Division Algorithm</title>
+      <number>2.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>integers-5</id>
+      <title>Reading Questions</title>
+      <number>2.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 2.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-integers-factor">
+<div class="para" id="rq-integers-factor-1-1">Use Sage to express <span class="process-math">\(123456792\)</span> as a product of prime numbers.<div class="autopermalink" data-description="Paragraph"><a href="#rq-integers-factor-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 2.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-integers-gcd">
+<div class="para" id="rq-integers-gcd-1-1">Find the greatest common divisor of <span class="process-math">\(84\)</span> and <span class="process-math">\(52\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-integers-gcd-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 2.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-integers-euclid">
+<div class="para" id="rq-integers-euclid-1-1">Find integers <span class="process-math">\(r\)</span> and <span class="process-math">\(s\)</span> so that <span class="process-math">\(r(84)+s(52)=\gcd(84,52)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-integers-euclid-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 2.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-integers-induction">
+<div class="para" id="rq-integers-induction-1-1">Explain the use of the term “induction hypothesis.”<div class="autopermalink" data-description="Paragraph"><a href="#rq-integers-induction-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 2.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-integers-goldbach">
+<div class="para" id="rq-integers-goldbach-1-1">What is Goldbach’s Conjecture? And why is it called a “conjecture”?<div class="autopermalink" data-description="Paragraph"><a href="#rq-integers-goldbach-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>integers-exercises</id>
+      <title>Exercises</title>
+      <number>2.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>integers-exercises-programming</id>
+      <title>Programming Exercises</title>
+      <number>2.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>integers-sage</id>
+      <title>Sage</title>
+      <number>2.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>integers-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>2.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>groups</id>
+    <title>Groups</title>
+    <number>3</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>groups-section-mod-n-sym</id>
+      <title>Integer Equivalence Classes and Symmetries</title>
+      <number>3.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>groups-section-defnitions</id>
+      <title>Definitions and Examples</title>
+      <number>3.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>groups-section-subgroups</id>
+      <title>Subgroups</title>
+      <number>3.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>groups-6</id>
+      <title>Reading Questions</title>
+      <number>3.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 3.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-groups-compute-in-z8">
+<div class="para" id="rq-groups-compute-in-z8-1-1">In the group <span class="process-math">\(\mathbb Z_8\)</span> compute, (a) <span class="process-math">\(6+7\text{,}\)</span> and (b) <span class="process-math">\(2^{-1}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-groups-compute-in-z8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 3.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-groups-compute-in-u16">
+<div class="para" id="rq-groups-compute-in-u16-1-1">In the group <span class="process-math">\(U(16)\)</span> compute, (a) <span class="process-math">\(5\cdot 7\text{,}\)</span> and (b) <span class="process-math">\(3^{-1}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-groups-compute-in-u16-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 3.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-groups-definition-group">
+<div class="para" id="rq-groups-definition-group-1-1">State the definition of a group.<div class="autopermalink" data-description="Paragraph"><a href="#rq-groups-definition-group-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 3.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-groups-subset-is-subgroup">
+<div class="para" id="rq-groups-subset-is-subgroup-1-1">Explain a single method that will decide if a subset of a group is itself a subgroup.<div class="autopermalink" data-description="Paragraph"><a href="#rq-groups-subset-is-subgroup-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 3.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-groups-explain-abelian">
+<div class="para" id="rq-groups-explain-abelian-1-1">Explain the origin of the term “abelian” for a commutative group.<div class="autopermalink" data-description="Paragraph"><a href="#rq-groups-explain-abelian-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 3.4.6 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-groups-new-example">
+<div class="para" id="rq-groups-new-example-1-1">Give an example of a group you have seen in your previous mathematical experience, but that is not an example in this chapter.<div class="autopermalink" data-description="Paragraph"><a href="#rq-groups-new-example-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>groups-exercises</id>
+      <title>Exercises</title>
+      <number>3.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>groups-exercises-detecting-errors</id>
+      <title>Additional Exercises: Detecting Errors</title>
+      <number>3.6</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>groups-sage</id>
+      <title>Sage</title>
+      <number>3.8</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>groups-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>3.9</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>cyclic</id>
+    <title>Cyclic Groups</title>
+    <number>4</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>cyclic-section-cyclic-subgroups</id>
+      <title>Cyclic Subgroups</title>
+      <number>4.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cyclic-section-mult-group-c</id>
+      <title>Multiplicative Group of Complex Numbers</title>
+      <number>4.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cyclic-section-method-of-repeated-squares</id>
+      <title>The Method of Repeated Squares</title>
+      <number>4.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cyclic-6</id>
+      <title>Reading Questions</title>
+      <number>4.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 4.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cyclic-U20">
+<div class="para" id="rq-cyclic-U20-1-1">What is the order of the element <span class="process-math">\(3\)</span> in <span class="process-math">\(U(20)\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-cyclic-U20-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 4.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cyclic-U23">
+<div class="para" id="rq-cyclic-U23-1-1">What is the order of the element <span class="process-math">\(5\)</span> in <span class="process-math">\(U(23)\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-cyclic-U23-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 4.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cyclic-Z8">
+<div class="para" id="rq-cyclic-Z8-1-1">Find three generators of <span class="process-math">\(\mathbb Z_8\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-cyclic-Z8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 4.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cyclic-roots-of-unity">
+<div class="para" id="rq-cyclic-roots-of-unity-1-1">Find three generators of the <span class="process-math">\(5^\text{th}\)</span> roots of unity.<div class="autopermalink" data-description="Paragraph"><a href="#rq-cyclic-roots-of-unity-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 4.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cyclic-repeated-squares">
+<div class="para" id="rq-cyclic-repeated-squares-1-1">Show how to compute <span class="process-math">\(15^{40}\pmod{23}\)</span> efficiently by hand. Check your answer with Sage.<div class="autopermalink" data-description="Paragraph"><a href="#rq-cyclic-repeated-squares-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>cyclic-exercises</id>
+      <title>Exercises</title>
+      <number>4.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>cyclic-exercises-programming</id>
+      <title>Programming Exercises</title>
+      <number>4.6</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>cyclic-sage</id>
+      <title>Sage</title>
+      <number>4.8</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cyclic-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>4.9</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>permute</id>
+    <title>Permutation Groups</title>
+    <number>5</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>permute-section-permutation-definitions</id>
+      <title>Definitions and Notation</title>
+      <number>5.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>permute-section-dihedral-groups</id>
+      <title>Dihedral Groups</title>
+      <number>5.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>permute-5</id>
+      <title>Reading Questions</title>
+      <number>5.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 5.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-permute-disjoint-cycles">
+<div class="para" id="rq-permute-disjoint-cycles-1-1">Express <span class="process-math">\((1\,3\,4)(3\,5\,4)\)</span> as a cycle, or a product of disjoint cycles. (Interpret the composition of functions in the order used by Sage, which is the reverse of the order used in the book.)<div class="autopermalink" data-description="Paragraph"><a href="#rq-permute-disjoint-cycles-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 5.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-permute-transposition">
+<div class="para" id="rq-permute-transposition-1-1">What is a transposition?<div class="autopermalink" data-description="Paragraph"><a href="#rq-permute-transposition-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 5.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-permute-even-odd">
+<div class="para" id="rq-permute-even-odd-1-1">What does it mean for a permutation to be even or odd?<div class="autopermalink" data-description="Paragraph"><a href="#rq-permute-even-odd-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 5.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-permute-A3">
+<div class="para" id="rq-permute-A3-1-1">Describe another group that is fundamentally the same as <span class="process-math">\(A_3\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-permute-A3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 5.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-permute-pentagon">
+<div class="para" id="rq-permute-pentagon-1-1">Write the elements of the symmetry group of a pentagon using permutations in cycle notation. Do this exercise by hand, and without the assistance of Sage.<div class="autopermalink" data-description="Paragraph"><a href="#rq-permute-pentagon-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>permute-exercises</id>
+      <title>Exercises</title>
+      <number>5.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>permute-sage</id>
+      <title>Sage</title>
+      <number>5.5</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>permute-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>5.6</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>cosets</id>
+    <title>Cosets and Lagrange’s Theorem</title>
+    <number>6</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>cosets-section-cosets</id>
+      <title>Cosets</title>
+      <number>6.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cosets-section-lagranges-theorem</id>
+      <title>Lagrange’s Theorem</title>
+      <number>6.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cosets-section-fermat-euler</id>
+      <title>Fermat’s and Euler’s Theorems</title>
+      <number>6.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cosets-6</id>
+      <title>Reading Questions</title>
+      <number>6.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 6.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cosets-lagrange">
+<div class="para" id="rq-cosets-lagrange-1-1">State Lagrange’s Theorem in your own words.<div class="autopermalink" data-description="Paragraph"><a href="#rq-cosets-lagrange-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 6.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cosets-Z9">
+<div class="para" id="rq-cosets-Z9-1-1">Determine the left cosets of <span class="process-math">\(\langle 3 \rangle\)</span> in <span class="process-math">\(\mathbb Z_9\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-cosets-Z9-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 6.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cosets-S4">
+<div class="para" id="rq-cosets-S4-1-1">The set <span class="process-math">\(\{(), (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}\)</span> is a subgroup of <span class="process-math">\(S_4\text{.}\)</span> What is its index in <span class="process-math">\(S_4\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-cosets-S4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 6.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cosets-order-29">
+<div class="para" id="rq-cosets-order-29-1-1">Suppose <span class="process-math">\(G\)</span> is a group of order 29. Describe <span class="process-math">\(G\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-cosets-order-29-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 6.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-cosets-is-prime">
+<div class="para" id="rq-cosets-is-prime-1-1">The number <span class="process-math">\(p=137909\)</span> is prime. Explain how to compute <span class="process-math">\(57^{137909}\pmod{137909}\)</span> without a calculator.<div class="autopermalink" data-description="Paragraph"><a href="#rq-cosets-is-prime-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>cosets-exercises</id>
+      <title>Exercises</title>
+      <number>6.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>cosets-sage</id>
+      <title>Sage</title>
+      <number>6.6</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>cosets-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>6.7</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>crypt</id>
+    <title>Introduction to Cryptography</title>
+    <number>7</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>crypt-section-private-key</id>
+      <title>Private Key Cryptography</title>
+      <number>7.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>crypt-section-public-key</id>
+      <title>Public Key Cryptography</title>
+      <number>7.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>crypt-5</id>
+      <title>Reading Questions</title>
+      <number>7.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 7.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-crypt-euler-phi">
+<div class="para" id="rq-crypt-euler-phi-1-1">Use the <code class="code-inline tex2jax_ignore">euler_phi()</code>function in Sage to compute <span class="process-math">\(\phi(893\,456\,123)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-crypt-euler-phi-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 7.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-crypt-power-mod">
+<div class="para" id="rq-crypt-power-mod-1-1">Use the <code class="code-inline tex2jax_ignore">power_mod()</code>function in Sage to compute <span class="process-math">\(7^{324}\pmod{895}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-crypt-power-mod-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 7.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-crypt-RSA">
+<div class="para" id="rq-crypt-RSA-1-1">Explain the mathematical basis for saying: encrypting a message using an <abbr class="initialism">RSA</abbr> public key is very simple computationally, while decrypting a communication without the private key is very hard computationally.<div class="autopermalink" data-description="Paragraph"><a href="#rq-crypt-RSA-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 7.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-crypt-verification">
+<div class="para" id="rq-crypt-verification-1-1">Explain how in <abbr class="initialism">RSA</abbr> message encoding differs from message verification.<div class="autopermalink" data-description="Paragraph"><a href="#rq-crypt-verification-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 7.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="">
+<div class="para" id="crypt-5-5-1-1">Explain how one could be justified in saying that Diffie and Hellman’s proposal in 1976 was “revolutionary.”<div class="autopermalink" data-description="Paragraph"><a href="#crypt-5-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>crypt-exercises</id>
+      <title>Exercises</title>
+      <number>7.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>crypt-exercises-additional</id>
+      <title>Additional Exercises: Primality and Factoring</title>
+      <number>7.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>crypt-sage</id>
+      <title>Sage</title>
+      <number>7.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>crypt-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>7.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>algcodes</id>
+    <title>Algebraic Coding Theory</title>
+    <number>8</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>algcodes-section-error-detecting-correcting-codes</id>
+      <title>Error-Detecting and Correcting Codes</title>
+      <number>8.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-section-linear-codes</id>
+      <title>Linear Codes</title>
+      <number>8.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-section-parity-check</id>
+      <title>Parity-Check and Generator Matrices</title>
+      <number>8.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-section-efficient-decoding</id>
+      <title>Efficient Decoding</title>
+      <number>8.4</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-7</id>
+      <title>Reading Questions</title>
+      <number>8.5</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 8.5.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-algcodes-min-distance">
+<div class="para" id="rq-algcodes-min-distance-1-1">Suppose a binary code has minimum distance <span class="process-math">\(d=6\text{.}\)</span> How many errors can be detected? How many errors can be corrected?<div class="autopermalink" data-description="Paragraph"><a href="#rq-algcodes-min-distance-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 8.5.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-algcodes-ascii-check">
+<div class="para" id="rq-algcodes-ascii-check-1-1">Explain why it is impossible for the 8-bit string with decimal value <span class="process-math">\(56_{10}\)</span> to be an <abbr class="acronym">ASCII</abbr> code for a character. Assume the leftmost bit of the string is being used as a parity-check bit.<div class="autopermalink" data-description="Paragraph"><a href="#rq-algcodes-ascii-check-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 8.5.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-algcodes-min-error">
+<div class="para" id="rq-algcodes-min-error-1-1">Suppose we receive the 8-bit string with decimal value <span class="process-math">\(56_{10}\)</span> when we are expecting <abbr class="acronym">ASCII</abbr> characters with a parity-check bit in the first bit (leftmost). We know an error has occurred in transmission. Give one of the probable guesses for the character which was actually sent (other than ‘8’), under the assumption that any individual bit is rarely sent in error. Explain the logic of your answer. (You may need to consult a table of <abbr class="acronym">ASCII</abbr> values online.)<div class="autopermalink" data-description="Paragraph"><a href="#rq-algcodes-min-error-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 8.5.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-algcodes-linear-code">
+<div class="para logical" id="rq-algcodes-linear-code-1-1"><div class="para">Suppose a linear code <span class="process-math">\(C\)</span> is created as the null space of the parity-check matrix</div><div class="displaymath process-math" id="rq-algcodes-linear-code-1-1-2">
+\begin{equation*}
+H =\begin{bmatrix}
+0 \amp 1 \amp 0 \amp 1 \amp 0 \\
+1 \amp 1 \amp 1 \amp 1 \amp 0 \\
+0 \amp 0 \amp 1 \amp 1 \amp 1
+\end{bmatrix}
+\end{equation*}
+</div><div class="para">Then <span class="process-math">\(x=11100\)</span> is not a codeword. Describe a computation, and give the result of that computation, which verifies that <span class="process-math">\(x\)</span> is not a codeword of the code <span class="process-math">\(C\text{.}\)</span></div><div class="autopermalink" data-description="Paragraph"><a href="#rq-algcodes-linear-code-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 8.5.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-algcodes-max-likelihood">
+<div class="para" id="rq-algcodes-max-likelihood-1-1">For <span class="process-math">\(H\)</span> and <span class="process-math">\(x\)</span> as in the previous question, suppose that <span class="process-math">\(x\)</span> is received as a message. Give a maximum likelihood decoding of the received message.<div class="autopermalink" data-description="Paragraph"><a href="#rq-algcodes-max-likelihood-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-exercises</id>
+      <title>Exercises</title>
+      <number>8.6</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-exercises-programming</id>
+      <title>Programming Exercises</title>
+      <number>8.7</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-sage</id>
+      <title>Sage</title>
+      <number>8.9</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>algcodes-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>8.10</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>isomorph</id>
+    <title>Isomorphisms</title>
+    <number>9</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>isomorph-section-definitions</id>
+      <title>Definition and Examples</title>
+      <number>9.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>isomorph-section-direct-products</id>
+      <title>Direct Products</title>
+      <number>9.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>isomorph-5</id>
+      <title>Reading Questions</title>
+      <number>9.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 9.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-isomorph-order">
+<div class="para" id="rq-isomorph-order-1-1">Determine the order of <span class="process-math">\((1,2)\)</span> in <span class="process-math">\({\mathbb Z_4}\times{\mathbb Z_8}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-isomorph-order-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 9.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-isomorph-properties">
+<div class="para" id="rq-isomorph-properties-1-1">List three properties of a group that are preserved by an isomorphism.<div class="autopermalink" data-description="Paragraph"><a href="#rq-isomorph-properties-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 9.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-isomorph-external-direct-product">
+<div class="para" id="rq-isomorph-external-direct-product-1-1">Find a group isomorphic to <span class="process-math">\(\mathbb Z_{15}\)</span> that is an external direct product of two non-trivial groups.<div class="autopermalink" data-description="Paragraph"><a href="#rq-isomorph-external-direct-product-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 9.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-isomorph-infinite-cyclic">
+<div class="para" id="rq-isomorph-infinite-cyclic-1-1">Explain why we can now say “<em class="emphasis">the</em> infinite cyclic group”?<div class="autopermalink" data-description="Paragraph"><a href="#rq-isomorph-infinite-cyclic-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 9.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-isomorph-external-internal">
+<div class="para" id="rq-isomorph-external-internal-1-1">Compare and contrast external direct products and internal direct products.<div class="autopermalink" data-description="Paragraph"><a href="#rq-isomorph-external-internal-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>isomorph-exercises</id>
+      <title>Exercises</title>
+      <number>9.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>isomorph-sage</id>
+      <title>Sage</title>
+      <number>9.5</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>isomorph-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>9.6</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>normal</id>
+    <title>Normal Subgroups and Factor Groups</title>
+    <number>10</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>normal-section-factor-groups</id>
+      <title>Factor Groups and Normal Subgroups</title>
+      <number>10.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>normal-section-simplicity-of-an</id>
+      <title>The Simplicity of the Alternating Group</title>
+      <number>10.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>normal-5</id>
+      <title>Reading Questions</title>
+      <number>10.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 10.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-normal-equilateral">
+<div class="para" id="rq-normal-equilateral-1-1">Let <span class="process-math">\(G\)</span> be the group of symmetries of an equilateral triangle, expressed as permutations of the vertices numbered <span class="process-math">\(1,2,3\text{.}\)</span> Let <span class="process-math">\(H\)</span> be the subgroup <span class="process-math">\(H=\langle (1\,2) \rangle\text{.}\)</span> Build the left and right cosets of <span class="process-math">\(H\)</span> in <span class="process-math">\(G\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-normal-equilateral-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 10.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-normal-is-normal">
+<div class="para" id="rq-normal-is-normal-1-1">Based on your answer to the previous question, is <span class="process-math">\(H\)</span> normal in <span class="process-math">\(G\text{?}\)</span> Explain why or why not.<div class="autopermalink" data-description="Paragraph"><a href="#rq-normal-is-normal-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 10.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-normal-8Z">
+<div class="para" id="rq-normal-8Z-1-1">The subgroup <span class="process-math">\(8\mathbb Z\)</span> is normal in <span class="process-math">\(\mathbb Z\text{.}\)</span> In the factor group <span class="process-math">\(\mathbb Z/8\mathbb Z\)</span> perform the computation <span class="process-math">\((3+8\mathbb Z)+(7+8\mathbb Z)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-normal-8Z-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 10.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-normal-equivalent">
+<div class="para" id="rq-normal-equivalent-1-1">List two statements about a group <span class="process-math">\(G\)</span> and a subgroup <span class="process-math">\(H\)</span> that are equivalent to “<span class="process-math">\(H\)</span> is normal in <span class="process-math">\(G\text{.}\)</span>”<div class="autopermalink" data-description="Paragraph"><a href="#rq-normal-equivalent-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 10.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-normal-factor">
+<div class="para" id="rq-normal-factor-1-1">In your own words, what is a factor group?<div class="autopermalink" data-description="Paragraph"><a href="#rq-normal-factor-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>normal-exercises</id>
+      <title>Exercises</title>
+      <number>10.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>normal-sage</id>
+      <title>Sage</title>
+      <number>10.5</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>normal-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>10.6</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>homomorph</id>
+    <title>Homomorphisms</title>
+    <number>11</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>homomorph-section-group-homomorphisms</id>
+      <title>Group Homomorphisms</title>
+      <number>11.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>homomorph-section-group-isomorphism-theorems</id>
+      <title>The Isomorphism Theorems</title>
+      <number>11.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>homomorph-5</id>
+      <title>Reading Questions</title>
+      <number>11.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 11.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-homomorph-Z10">
+<div class="para" id="rq-homomorph-Z10-1-1">Consider the function <span class="process-math">\(\phi:\mathbb Z_{10}\rightarrow\mathbb Z_{10}\)</span> defined by <span class="process-math">\(\phi(x)=x+x\text{.}\)</span> Prove that <span class="process-math">\(\phi\)</span> is a group homomorphism.<div class="autopermalink" data-description="Paragraph"><a href="#rq-homomorph-Z10-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 11.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-homomorph-phi">
+<div class="para" id="rq-homomorph-phi-1-1">For <span class="process-math">\(\phi\)</span> defined in the previous question, explain why <span class="process-math">\(\phi\)</span> is not a group isomorphism.<div class="autopermalink" data-description="Paragraph"><a href="#rq-homomorph-phi-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 11.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-homomorph-isomorph">
+<div class="para" id="rq-homomorph-isomorph-1-1">Compare and contrast isomorphisms and homomorphisms.<div class="autopermalink" data-description="Paragraph"><a href="#rq-homomorph-isomorph-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 11.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-homomorph-first-iso-ther">
+<div class="para" id="rq-homomorph-first-iso-ther-1-1">Paraphrase the First Isomorphism Theorem using <em class="emphasis">only words</em>. No symbols allowed <em class="emphasis">at all</em>.<div class="autopermalink" data-description="Paragraph"><a href="#rq-homomorph-first-iso-ther-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 11.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-homomorph-normal">
+<div class="para" id="rq-homomorph-normal-1-1">“For every normal subgroup there is a homomorphism, and for every homomorphism there is a normal subgroup.” Explain the (precise) basis for this (vague) statement.<div class="autopermalink" data-description="Paragraph"><a href="#rq-homomorph-normal-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>homomorph-exercises</id>
+      <title>Exercises</title>
+      <number>11.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>homomorph-exercises-automorphisms</id>
+      <title>Additional Exercises: Automorphisms</title>
+      <number>11.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>homomorph-sage</id>
+      <title>Sage</title>
+      <number>11.6</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>homomorph-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>11.7</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>matrix</id>
+    <title>Matrix Groups and Symmetry</title>
+    <number>12</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>matrix-section-groups</id>
+      <title>Matrix Groups</title>
+      <number>12.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>matrix-section-symmetry</id>
+      <title>Symmetry</title>
+      <number>12.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>matrix-5</id>
+      <title>Reading Questions</title>
+      <number>12.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 12.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-matrix-nonsingular">
+<div class="para" id="rq-matrix-nonsingular-1-1">What is a nonsingular matrix? Give an example of a <span class="process-math">\(2 \times 2\)</span> nonsingular matrix. How do you know your example is nonsingular?<div class="autopermalink" data-description="Paragraph"><a href="#rq-matrix-nonsingular-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 12.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-matrix-isometry">
+<div class="para" id="rq-matrix-isometry-1-1">What is an isometry in <span class="process-math">\(\mathbb R^n\text{?}\)</span> Can you give an example of an isometry in <span class="process-math">\(\mathbb R^2\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-matrix-isometry-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 12.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-matrix-orthonormal">
+<div class="para" id="rq-matrix-orthonormal-1-1">What is an orthonormal set of vectors?<div class="autopermalink" data-description="Paragraph"><a href="#rq-matrix-orthonormal-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 12.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-matrix-special-orthogonal">
+<div class="para" id="rq-matrix-special-orthogonal-1-1">What is the difference between the orthogonal group and the special orthogonal group?<div class="autopermalink" data-description="Paragraph"><a href="#rq-matrix-special-orthogonal-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 12.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-matrix-lattice">
+<div class="para" id="rq-matrix-lattice-1-1">What is a lattice?<div class="autopermalink" data-description="Paragraph"><a href="#rq-matrix-lattice-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>matrix-exercises</id>
+      <title>Exercises</title>
+      <number>12.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>matrix-sage</id>
+      <title>Sage</title>
+      <number>12.6</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>matrix-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>12.7</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>struct</id>
+    <title>The Structure of  Groups</title>
+    <number>13</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>struct-section-finite-abelian-groups</id>
+      <title>Finite Abelian Groups</title>
+      <number>13.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>struct-section-solvable-groups</id>
+      <title>Solvable Groups</title>
+      <number>13.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>struct-5</id>
+      <title>Reading Questions</title>
+      <number>13.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 13.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-struct-200">
+<div class="para" id="rq-struct-200-1-1">How many abelian groups are there of order <span class="process-math">\(200 = 2^3 5^2\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-struct-200-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 13.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-struct-729">
+<div class="para" id="rq-struct-729-1-1">How many abelian groups are there of order <span class="process-math">\(729=3^6\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-struct-729-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 13.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-struct-subgroup-order6">
+<div class="para" id="rq-struct-subgroup-order6-1-1">Find a subgroup of order 6 in <span class="process-math">\(\mathbb Z_8\times\mathbb Z_3\times\mathbb Z_3\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-struct-subgroup-order6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 13.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-struct-72">
+<div class="para" id="rq-struct-72-1-1">It can be shown that an abelian group of order <span class="process-math">\(72\)</span> contains a subgroup of order <span class="process-math">\(8\text{.}\)</span> What are the possibilities for this subgroup?<div class="autopermalink" data-description="Paragraph"><a href="#rq-struct-72-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 13.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-struct-principal-series">
+<div class="para" id="rq-struct-principal-series-1-1">What is a principal series of the group <span class="process-math">\(G\text{?}\)</span> Your answer should not use new terms defined in this chapter.<div class="autopermalink" data-description="Paragraph"><a href="#rq-struct-principal-series-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>struct-exercises</id>
+      <title>Exercises</title>
+      <number>13.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>struct-exercises-programming</id>
+      <title>Programming Exercises</title>
+      <number>13.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>struct-sage</id>
+      <title>Sage</title>
+      <number>13.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>struct-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>13.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>actions</id>
+    <title>Group Actions</title>
+    <number>14</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>actions-section-groups-acting-on-sets</id>
+      <title>Groups Acting on Sets</title>
+      <number>14.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>actions-section-class-equation</id>
+      <title>The Class Equation</title>
+      <number>14.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>actions-section-burnsides-counting-theorem</id>
+      <title>Burnside’s Counting Theorem</title>
+      <number>14.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>actions-6</id>
+      <title>Reading Questions</title>
+      <number>14.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 14.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-actions-informal">
+<div class="para" id="rq-actions-informal-1-1">Give an informal description of a group action.<div class="autopermalink" data-description="Paragraph"><a href="#rq-actions-informal-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 14.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-actions-class-equation">
+<div class="para" id="rq-actions-class-equation-1-1">Describe the class equation.<div class="autopermalink" data-description="Paragraph"><a href="#rq-actions-class-equation-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 14.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-actions-order-49">
+<div class="para" id="rq-actions-order-49-1-1">What are the groups of order <span class="process-math">\(49\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-actions-order-49-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 14.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-actions-switching">
+<div class="para" id="rq-actions-switching-1-1">How many switching functions are there with 5 inputs? (Give both a simple expression and the total number as a single integer.)<div class="autopermalink" data-description="Paragraph"><a href="#rq-actions-switching-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 14.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-actions-burnside">
+<div class="para" id="rq-actions-burnside-1-1">The “Historical Note” mentions the proof of Burnside’s Conjecture. How long was the proof?<div class="autopermalink" data-description="Paragraph"><a href="#rq-actions-burnside-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>actions-exercises</id>
+      <title>Exercises</title>
+      <number>14.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>actions-exercises-programming</id>
+      <title>Programming Exercise</title>
+      <number>14.6</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>actions-sage</id>
+      <title>Sage</title>
+      <number>14.8</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>actions-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>14.9</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>sylow</id>
+    <title>The Sylow Theorems</title>
+    <number>15</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>sylow-section-sylow-theorems</id>
+      <title>The Sylow Theorems</title>
+      <number>15.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sylow-section-applications</id>
+      <title>Examples and Applications</title>
+      <number>15.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sylow-5</id>
+      <title>Reading Questions</title>
+      <number>15.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 15.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sylow-first-theorem">
+<div class="para" id="rq-sylow-first-theorem-1-1">State Sylow’s First Theorem.<div class="autopermalink" data-description="Paragraph"><a href="#rq-sylow-first-theorem-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 15.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sylow-order69">
+<div class="para" id="rq-sylow-order69-1-1">How many groups are there of order <span class="process-math">\(69\text{?}\)</span> Why?<div class="autopermalink" data-description="Paragraph"><a href="#rq-sylow-order69-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 15.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sylow-normalizer">
+<div class="para" id="rq-sylow-normalizer-1-1">Give two descriptions, fundamentally different in character, of the normalizer of a subgroup.<div class="autopermalink" data-description="Paragraph"><a href="#rq-sylow-normalizer-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 15.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sylow-commutator">
+<div class="para" id="rq-sylow-commutator-1-1">Suppose that <span class="process-math">\(G\)</span> is an abelian group.  What is the commutator subgroup of <span class="process-math">\(G\text{,}\)</span> and how do you know?<div class="autopermalink" data-description="Paragraph"><a href="#rq-sylow-commutator-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 15.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-sylow-fuss">
+<div class="para" id="rq-sylow-fuss-1-1">What’s all the fuss about Sylow’s Theorems?<div class="autopermalink" data-description="Paragraph"><a href="#rq-sylow-fuss-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>sylow-exercises</id>
+      <title>Exercises</title>
+      <number>15.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>sylow-exercises-project</id>
+      <title>A Project</title>
+      <number>15.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>sylow-sage</id>
+      <title>Sage</title>
+      <number>15.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sylow-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>15.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>rings</id>
+    <title>Rings</title>
+    <number>16</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>rings-section-definitions</id>
+      <title>Rings</title>
+      <number>16.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-section-domains-and-fields</id>
+      <title>Integral Domains and Fields</title>
+      <number>16.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-section-homomorphisms</id>
+      <title>Ring Homomorphisms and Ideals</title>
+      <number>16.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-section-maximal-prime-ideals</id>
+      <title>Maximal and Prime Ideals</title>
+      <number>16.4</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-section-software-application</id>
+      <title>An Application to Software Design</title>
+      <number>16.5</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-8</id>
+      <title>Reading Questions</title>
+      <number>16.6</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 16.6.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-rings-groups-rings">
+<div class="para" id="rq-rings-groups-rings-1-1">What is the fundamental difference between groups and rings?<div class="autopermalink" data-description="Paragraph"><a href="#rq-rings-groups-rings-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 16.6.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-rings-integral-domain">
+<div class="para" id="rq-rings-integral-domain-1-1">Give two characterizations of an integral domain.<div class="autopermalink" data-description="Paragraph"><a href="#rq-rings-integral-domain-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 16.6.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-rings-fields">
+<div class="para" id="rq-rings-fields-1-1">Provide two examples of fields, one infinite, one finite.<div class="autopermalink" data-description="Paragraph"><a href="#rq-rings-fields-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 16.6.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-rings-noether">
+<div class="para" id="rq-rings-noether-1-1">Who was Emmy Noether?<div class="autopermalink" data-description="Paragraph"><a href="#rq-rings-noether-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 16.6.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-rings-chinese-remainder">
+<div class="para" id="rq-rings-chinese-remainder-1-1">Speculate on a computer program that might use the Chinese Remainder Theorem to speed up computations with large integers.<div class="autopermalink" data-description="Paragraph"><a href="#rq-rings-chinese-remainder-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>rings-exercises</id>
+      <title>Exercises</title>
+      <number>16.7</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-exercises-programming</id>
+      <title>Programming Exercise</title>
+      <number>16.8</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-sage</id>
+      <title>Sage</title>
+      <number>16.10</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>rings-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>16.11</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>poly</id>
+    <title>Polynomials</title>
+    <number>17</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>poly-section-rings</id>
+      <title>Polynomial Rings</title>
+      <number>17.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>poly-section-division-algorithm</id>
+      <title>The Division Algorithm</title>
+      <number>17.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>poly-section-irreducible-poly</id>
+      <title>Irreducible Polynomials</title>
+      <number>17.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>poly-6</id>
+      <title>Reading Questions</title>
+      <number>17.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 17.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-poly-roots">
+<div class="para" id="rq-poly-roots-1-1">Suppose <span class="process-math">\(p(x)\)</span> is a polynomial of degree <span class="process-math">\(n\)</span> with coefficients from any field. How many roots can <span class="process-math">\(p(x)\)</span> have? How does this generalize your high school algebra experience?<div class="autopermalink" data-description="Paragraph"><a href="#rq-poly-roots-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 17.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-poly-irreducible">
+<div class="para" id="rq-poly-irreducible-1-1">What is the definition of an irreducible polynomial?<div class="autopermalink" data-description="Paragraph"><a href="#rq-poly-irreducible-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 17.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-poly-remainder">
+<div class="para" id="rq-poly-remainder-1-1">Find the remainder upon division of <span class="process-math">\(8 \, x^{5} - 18 \, x^{4} + 20 \, x^{3} - 25 \, x^{2} + 20\)</span> by <span class="process-math">\(4 \, x^{2} - x - 2\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-poly-remainder-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 17.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-poly-previous-chapter">
+<div class="para" id="rq-poly-previous-chapter-1-1">A single theorem in this chapter connects many of the ideas of this chapter to many of the ideas of the previous chapter. State a paraphrased version of this theorem.<div class="autopermalink" data-description="Paragraph"><a href="#rq-poly-previous-chapter-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 17.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-poly-integers">
+<div class="para" id="rq-poly-integers-1-1">Early in this chapter, we say, “We can prove many results for polynomial rings that are similar to the theorems we proved for the integers.” Write a short essay (or a very long paragraph) justifying this assertion.<div class="autopermalink" data-description="Paragraph"><a href="#rq-poly-integers-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>poly-exercises</id>
+      <title>Exercises</title>
+      <number>17.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>poly-exercises-cubics-quartics</id>
+      <title>Additional Exercises:  Solving the Cubic and Quartic Equations</title>
+      <number>17.6</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>poly-sage</id>
+      <title>Sage</title>
+      <number>17.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>poly-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>17.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>domains</id>
+    <title>Integral Domains</title>
+    <number>18</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>domains-section-field-of-fractions</id>
+      <title>Fields of Fractions</title>
+      <number>18.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>domains-section-factorization-domains</id>
+      <title>Factorization in Integral Domains</title>
+      <number>18.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>domains-5</id>
+      <title>Reading Questions</title>
+      <number>18.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 18.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-domains-abstract">
+<div class="para" id="rq-domains-abstract-1-1">Integral domains are an abstraction of which two fundamental rings that we have already studied?<div class="autopermalink" data-description="Paragraph"><a href="#rq-domains-abstract-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 18.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-domains-domina-types">
+<div class="para" id="rq-domains-domina-types-1-1">What are the various types of integral domains defined in this section?<div class="autopermalink" data-description="Paragraph"><a href="#rq-domains-domina-types-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 18.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-domains-ring-of-fractions">
+<div class="para" id="rq-domains-ring-of-fractions-1-1">The field of fractions of a ring abstracts what idea from basic mathematics?<div class="autopermalink" data-description="Paragraph"><a href="#rq-domains-ring-of-fractions-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 18.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-domains-max-ideals">
+<div class="para" id="rq-domains-max-ideals-1-1">In the previous chapter we had a theorem about irreducible polynomials generating maximal ideals. Which theorem in this chapter generalizes this previous result?<div class="autopermalink" data-description="Paragraph"><a href="#rq-domains-max-ideals-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 18.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-domains-UFDs">
+<div class="para" id="rq-domains-UFDs-1-1">Describe an example which is a <abbr class="initialism">UFD</abbr>, but not a <abbr class="initialism">PID</abbr>.<div class="autopermalink" data-description="Paragraph"><a href="#rq-domains-UFDs-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>domains-exercises</id>
+      <title>Exercises</title>
+      <number>18.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>domains-sage</id>
+      <title>Sage</title>
+      <number>18.6</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>domains-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>18.7</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>boolean</id>
+    <title>Lattices and Boolean Algebras</title>
+    <number>19</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>boolean-section-lattices</id>
+      <title>Lattices</title>
+      <number>19.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>boolean-section-boolean-algebras</id>
+      <title>Boolean Algebras</title>
+      <number>19.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>boolean-section-algebra-of-circuits</id>
+      <title>The Algebra of Electrical Circuits</title>
+      <number>19.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>boolean-6</id>
+      <title>Reading Questions</title>
+      <number>19.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 19.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-boolean-poset">
+<div class="para" id="rq-boolean-poset-1-1">Describe succinctly what a poset is. Do not just list the defining properties, but give a description that another student of algebra who has never seen a poset might understand. For example, part of your answer might include what type of common algebraic topics a poset generalizes, and your answer should be short on symbols.<div class="autopermalink" data-description="Paragraph"><a href="#rq-boolean-poset-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 19.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-boolean-lattice">
+<div class="para" id="rq-boolean-lattice-1-1">How does a lattice differ from a poset? Answer this in the spirit of the previous question.<div class="autopermalink" data-description="Paragraph"><a href="#rq-boolean-lattice-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 19.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-boolean-algebra">
+<div class="para" id="rq-boolean-algebra-1-1">How does a Boolean algebra differ from a lattice? Again, answer this in the spirit of the previous two questions.<div class="autopermalink" data-description="Paragraph"><a href="#rq-boolean-algebra-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 19.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-boolean-finite-algebra">
+<div class="para" id="rq-boolean-finite-algebra-1-1">Give two (perhaps related) reasons why any discussion of finite Boolean algebras might center on the example of the power set of a finite set.<div class="autopermalink" data-description="Paragraph"><a href="#rq-boolean-finite-algebra-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 19.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-boolean-innovation">
+<div class="para" id="rq-boolean-innovation-1-1">Describe a major innovation of the middle twentieth century made possible by Boolean algebra.<div class="autopermalink" data-description="Paragraph"><a href="#rq-boolean-innovation-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>boolean-exercises</id>
+      <title>Exercises</title>
+      <number>19.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>boolean-exercises-programming</id>
+      <title>Programming Exercises</title>
+      <number>19.6</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>boolean-sage</id>
+      <title>Sage</title>
+      <number>19.8</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>boolean-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>19.9</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>vect</id>
+    <title>Vector Spaces</title>
+    <number>20</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>section-vect-definitions-and-examples</id>
+      <title>Definitions and Examples</title>
+      <number>20.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>vect-section-subspaces</id>
+      <title>Subspaces</title>
+      <number>20.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>vect-section-linear-independence</id>
+      <title>Linear Independence</title>
+      <number>20.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>vect-6</id>
+      <title>Reading Questions</title>
+      <number>20.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 20.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-vect-axioms">
+<div class="para" id="rq-vect-axioms-1-1">Why do the axioms of a vector space appear to only have four conditions, rather than the ten you may have seen the first time you saw an axiomatic definition?<div class="autopermalink" data-description="Paragraph"><a href="#rq-vect-axioms-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 20.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-vect-square-root">
+<div class="para" id="rq-vect-square-root-1-1">The set <span class="process-math">\(V={\mathbb Q}(\sqrt{11})=\{a+b\sqrt{11}\mid a,b\in{\mathbb Q}\}\)</span> is a vector space. Carefully define the operations on this set that will make this possible. Describe the subspace spanned by <span class="process-math">\(S=\{\mathbf{u}\}\text{,}\)</span> where <span class="process-math">\(\mathbf{u}=3+\frac{2}{7}\sqrt{11}\in V\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-vect-square-root-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 20.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-vect-linear-independence">
+<div class="para" id="rq-vect-linear-independence-1-1">Write a long paragraph, or a short essay, on the importance of linear independence in linear algebra.<div class="autopermalink" data-description="Paragraph"><a href="#rq-vect-linear-independence-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 20.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-vect-spanning">
+<div class="para" id="rq-vect-spanning-1-1">Write a long paragraph, or a short essay, on the importance of spanning sets in linear algebra.<div class="autopermalink" data-description="Paragraph"><a href="#rq-vect-spanning-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 20.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-vect-linear-combinations">
+<div class="para" id="rq-vect-linear-combinations-1-1">“Linear algebra is all about linear combinations.” Explain why you might say this.<div class="autopermalink" data-description="Paragraph"><a href="#rq-vect-linear-combinations-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>vect-exercises</id>
+      <title>Exercises</title>
+      <number>20.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>vect-sage</id>
+      <title>Sage</title>
+      <number>20.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>vect-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>20.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>fields</id>
+    <title>Fields</title>
+    <number>21</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>fields-section-extension-fields</id>
+      <title>Extension Fields</title>
+      <number>21.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>fields-section-splitting-fields</id>
+      <title>Splitting Fields</title>
+      <number>21.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>fields-section-constructions</id>
+      <title>Geometric Constructions</title>
+      <number>21.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>fields-6</id>
+      <title>Reading Questions</title>
+      <number>21.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 21.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-fields-simple-extension">
+<div class="para" id="rq-fields-simple-extension-1-1">What does it mean for an extension field <span class="process-math">\(E\)</span> of a field <span class="process-math">\(F\)</span> to be a simple extension of <span class="process-math">\(F\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-fields-simple-extension-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 21.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-fields-min-poly">
+<div class="para" id="rq-fields-min-poly-1-1">What is the definition of a minimal polynomial of an element <span class="process-math">\(\alpha\in E\text{,}\)</span> where <span class="process-math">\(E\)</span> is an extension of <span class="process-math">\(F\text{,}\)</span> and <span class="process-math">\(\alpha\)</span> is algebraic over <span class="process-math">\(F\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-fields-min-poly-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 21.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-fields-linear-algebra">
+<div class="para" id="rq-fields-linear-algebra-1-1">Describe how linear algebra enters into this chapter. What critical result relies on a proof that is almost entirely linear algebra?<div class="autopermalink" data-description="Paragraph"><a href="#rq-fields-linear-algebra-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 21.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-fields-algebraically-closed">
+<div class="para" id="rq-fields-algebraically-closed-1-1">What is the definition of an algebraically closed field?<div class="autopermalink" data-description="Paragraph"><a href="#rq-fields-algebraically-closed-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 21.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-fields-splitting-field">
+<div class="para" id="rq-fields-splitting-field-1-1">What is a splitting field of a polynomial <span class="process-math">\(p(x)\in F[x]\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#rq-fields-splitting-field-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>fields-exercises</id>
+      <title>Exercises</title>
+      <number>21.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>fields-sage</id>
+      <title>Sage</title>
+      <number>21.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>fields-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>21.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>finite</id>
+    <title>Finite Fields</title>
+    <number>22</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>finite-section-field</id>
+      <title>Structure of a Finite Field</title>
+      <number>22.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>finite-section-poly-codes</id>
+      <title>Polynomial Codes</title>
+      <number>22.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>finite-5</id>
+      <title>Reading Questions</title>
+      <number>22.3</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 22.3.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-finite-separable">
+<div class="para" id="rq-finite-separable-1-1">When is a field extension separable?<div class="autopermalink" data-description="Paragraph"><a href="#rq-finite-separable-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 22.3.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-finite-subfields">
+<div class="para" id="rq-finite-subfields-1-1">What are the possible orders for subfields of a finite field?<div class="autopermalink" data-description="Paragraph"><a href="#rq-finite-subfields-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 22.3.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-finite-element-structure">
+<div class="para" id="rq-finite-element-structure-1-1">What is the structure of the non-zero elements of a finite field?<div class="autopermalink" data-description="Paragraph"><a href="#rq-finite-element-structure-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 22.3.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-finite-splitting-field">
+<div class="para" id="rq-finite-splitting-field-1-1">Provide a characterization of finite fields using the concept of a splitting field.<div class="autopermalink" data-description="Paragraph"><a href="#rq-finite-splitting-field-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 22.3.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-finite-fresh-dream">
+<div class="para" id="rq-finite-fresh-dream-1-1">Why is a theorem in this chapter titled “The Freshman’s Dream?”<div class="autopermalink" data-description="Paragraph"><a href="#rq-finite-fresh-dream-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>finite-exercises</id>
+      <title>Exercises</title>
+      <number>22.4</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>finite-exercises-bch-codes</id>
+      <title>Additional Exercises: Error Correction for <abbr class="acronym">BCH</abbr> Codes</title>
+      <number>22.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>finite-sage</id>
+      <title>Sage</title>
+      <number>22.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>finite-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>22.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>galois</id>
+    <title>Galois Theory</title>
+    <number>23</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>galois-section-field-automorphisms</id>
+      <title>Field Automorphisms</title>
+      <number>23.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>galois-section-fund-theorem-galois-theory</id>
+      <title>The Fundamental Theorem</title>
+      <number>23.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>galois-section-applications</id>
+      <title>Applications</title>
+      <number>23.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>galois-6</id>
+      <title>Reading Questions</title>
+      <number>23.4</number>
+      <division>reading-questions</division>
+      <question>
+        <label>Reading Question 23.4.1 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-galois-group">
+<div class="para" id="rq-galois-group-1-1">What is the Galois group of a field extension?<div class="autopermalink" data-description="Paragraph"><a href="#rq-galois-group-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 23.4.2 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-galois-conjugate">
+<div class="para" id="rq-galois-conjugate-1-1">When are two elements of a field extension conjugate? (In other words, what is the definition?)<div class="autopermalink" data-description="Paragraph"><a href="#rq-galois-conjugate-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 23.4.3 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-galois-fund-theory">
+<div class="para" id="rq-galois-fund-theory-1-1">Summarize the nature and importance of the Fundamental Theorem of Galois Theory. Capture the essence of the result without getting bogged down in too many details.<div class="autopermalink" data-description="Paragraph"><a href="#rq-galois-fund-theory-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 23.4.4 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-galois-solvable">
+<div class="para" id="rq-galois-solvable-1-1">Why are “solvable” groups so named? Paraphrasing the relevant theorem would be a good answer.<div class="autopermalink" data-description="Paragraph"><a href="#rq-galois-solvable-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+      <question>
+        <label>Reading Question 23.4.5 </label>
+        <htmlsrc>
+          <div class="ptx-runestone-container">
+            <div class="runestone shortanswer_section">
+              <div data-component="shortanswer" data-question_label="" class="journal" data-mathjax="" id="AATA_1_rq-galois-preparation">
+<div class="para" id="rq-galois-preparation-1-1">Argue the following statement, both pro and con. Which side wins the debate?<div class="autopermalink" data-description="Paragraph"><a href="#rq-galois-preparation-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div> 
+<blockquote class="blockquote" id="rq-galois-preparation-1-2">
+<div class="para" id="rq-galois-preparation-1-2-1">Everything we have done in this entire course has been in preparation for this chapter.<div class="autopermalink" data-description="Paragraph"><a href="#rq-galois-preparation-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div><div class="autopermalink" data-description="Quotation"><a href="#rq-galois-preparation-1-2" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
+</blockquote></div>
+            </div>
+          </div>
+        </htmlsrc>
+      </question>
+    </subchapter>
+    <subchapter>
+      <id>galois-exercises</id>
+      <title>Exercises</title>
+      <number>23.5</number>
+      <division>exercises</division>
+    </subchapter>
+    <subchapter>
+      <id>galois-sage</id>
+      <title>Sage</title>
+      <number>23.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>galois-sage-exercises</id>
+      <title>Sage Exercises</title>
+      <number>23.8</number>
+      <division>exercises</division>
+    </subchapter>
+  </chapter>
+</manifest>
